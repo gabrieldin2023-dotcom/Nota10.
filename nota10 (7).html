@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Nota10 — ajuda com lição de casa e respostas rápidas por matéria.">
+<title>Nota10 — Lição de casa fácil</title>
+<style>
+:root{
+  --bg:#000;
+  --surface:#0d0d0f;
+  --surface2:#141417;
+  --line:#232326;
+  --text:#f4f4f5;
+  --muted:#9a9aa2;
+  --accent:#f5c518;
+  --accent-ink:#1a1500;
+  --ok:#2ecc71;
+  --err:#ff5c5c;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  min-height:100vh;display:flex;flex-direction:column;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:var(--accent)}
+
+/* ---------- top ---------- */
+header{
+  position:sticky;top:0;z-index:20;background:rgba(0,0,0,.88);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+}
+.bar{
+  max-width:1000px;margin:0 auto;padding:10px 16px;
+  display:flex;align-items:center;gap:12px;min-height:56px;
+}
+.logo{font-weight:800;letter-spacing:-.5px;font-size:19px}
+.logo b{color:var(--accent)}
+.bar .sp{flex:1}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--line);border-radius:999px;
+  padding:5px 12px;font-size:13px;color:var(--muted);background:var(--surface);
+}
+.btn{
+  border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;
+  border:1px solid var(--line);background:var(--surface);color:var(--text);
+  transition:opacity .15s ease;
+}
+.btn:hover{opacity:.82}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+main{flex:1;width:100%;max-width:1000px;margin:0 auto;padding:20px 16px 90px}
+.view{display:none;animation:fade .22s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+h1{font-size:clamp(26px,5vw,40px);line-height:1.12;letter-spacing:-1px;margin:6px 0 12px}
+h2{font-size:19px;margin:0 0 10px;letter-spacing:-.3px}
+h3{font-size:15px;margin:0 0 6px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+p{margin:0 0 12px;color:#d6d6db}
+.lead{color:#c9c9d0;max-width:62ch}
+
+/* ---------- hero ---------- */
+.hero{padding:18px 0 6px}
+.hero .tag{
+  display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);border:1px solid #4a3c07;background:#1a1500;
+  padding:5px 11px;border-radius:999px;margin-bottom:14px;
+}
+.tagline{font-size:17px;color:#c9c9d0;max-width:60ch;margin-bottom:18px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;
+}
+.card h3{color:var(--text);text-transform:none;letter-spacing:-.2px;font-size:16px;margin-bottom:4px}
+.card p{margin:0;font-size:14px;color:var(--muted)}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
+.steps li{
+  counter-increment:s;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:14px 16px 14px 52px;position:relative;font-size:15px;
+}
+.steps li::before{
+  content:counter(s);position:absolute;left:14px;top:13px;
+  width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);
+  display:grid;place-items:center;font-weight:800;font-size:13px;
+}
+.steps strong{display:block;margin-bottom:2px}
+.steps span{color:var(--muted);font-size:14px}
+
+.section{margin-top:34px}
+.section > h2{margin-bottom:14px}
+
+/* ---------- estudos ---------- */
+.grid-subj{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:22px}
+.subject{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;text-align:left;font-weight:600;font-size:15px;
+  display:flex;flex-direction:column;gap:4px;transition:border-color .15s ease;
+}
+.subject small{font-weight:400;color:var(--muted);font-size:12px}
+.subject:hover{border-color:#3a3a40}
+.subject.sel{border-color:var(--accent);background:#171300}
+.subject.sel small{color:#c9a413}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.panel + .panel{margin-top:12px}
+label.f{display:block;font-size:13px;color:var(--muted);margin:0 0 6px;font-weight:600}
+textarea,input[type=text]{
+  width:100%;background:#000;border:1px solid var(--line);border-radius:10px;
+  padding:12px;resize:vertical;min-height:104px;outline:none;
+}
+input[type=text]{min-height:0}
+textarea:focus,input[type=text]:focus{border-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:8px}
+
+.answer{
+  margin-top:14px;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface2);padding:16px;
+}
+.answer h4{margin:0 0 8px;font-size:15px}
+.answer ol{margin:0 0 12px;padding-left:20px}
+.answer li{margin-bottom:7px;color:#e2e2e6;font-size:15px}
+.answer .res{
+  border-left:3px solid var(--accent);padding:8px 0 8px 12px;margin:12px 0;
+  font-weight:700;font-size:16px;
+}
+.answer .disc{font-size:12.5px;color:var(--muted);margin:0}
+
+/* ---------- camera / OCR ---------- */
+.drop{
+  border:1px dashed #3a3a40;border-radius:var(--radius);padding:22px;text-align:center;
+  background:var(--surface);color:var(--muted);font-size:14px;
+}
+.drop img,.prev{
+  width:100%;max-height:260px;object-fit:contain;border-radius:10px;margin-top:12px;
+  background:#000;border:1px solid var(--line);
+}
+video{width:100%;max-height:60vh;border-radius:10px;background:#000;border:1px solid var(--line)}
+
+/* ---------- categorias ---------- */
+.cat{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:4px 16px;margin-bottom:10px;
+}
+.cat summary{
+  cursor:pointer;list-style:none;padding:12px 0;font-weight:700;font-size:16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.cat summary::-webkit-details-marker{display:none}
+.cat summary::after{content:"+";color:var(--accent);font-weight:800;font-size:20px;line-height:1}
+.cat[open] summary::after{content:"–"}
+.cat .body{padding:0 0 14px;border-top:1px solid var(--line);margin-top:2px}
+.topic{padding:10px 0;border-bottom:1px solid #1b1b1f;font-size:14.5px}
+.topic:last-child{border-bottom:0}
+.topic b{color:var(--accent);font-weight:700}
+.topic span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+
+/* ---------- planos ---------- */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column}
+.plan.hi{border-color:var(--accent);background:#141100}
+.plan .p{font-size:26px;font-weight:800;letter-spacing:-1px;margin:6px 0 12px}
+.plan .p small{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
+.plan ul{list-style:none;padding:0;margin:0 0 16px;font-size:14px;color:#d6d6db}
+.plan li{padding-left:20px;position:relative;margin-bottom:7px}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
+.plan .btn{width:100%;margin-top:auto;text-align:center}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:18px 16px;color:var(--muted);font-size:13px}
+footer .in{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+footer .sp{flex:1}
+
+/* ---------- modal login ---------- */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;
+  align-items:center;justify-content:center;padding:16px;z-index:60;
+}
+.overlay.on{display:flex}
+.modal{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:22px;width:100%;max-width:390px;max-height:92vh;overflow:auto;
+}
+.modal h2{margin-bottom:4px}
+.modal p.sub{font-size:14px;color:var(--muted);margin-bottom:16px}
+.modal .btn{width:100%;margin-bottom:9px;display:flex;align-items:center;justify-content:center;gap:9px}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:12px 0}
+.or::before,.or::after{content:"";height:1px;background:var(--line);flex:1}
+.modal input{width:100%;background:#000;border:1px solid var(--line);border-radius:10px;padding:11px;margin-bottom:9px;outline:none}
+.modal input:focus{border-color:var(--accent)}
+.msg{font-size:13px;min-height:18px;margin:4px 0 8px}
+.msg.err{color:var(--err)}
+.msg.ok{color:var(--ok)}
+.close{float:right;color:var(--muted);font-size:22px;line-height:1;margin:-4px -2px 0 0}
+
+.tiny{font-size:12px;color:var(--muted)}
+
+/* ---------- PRO ---------- */
+.pro-badge{
+  display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;color:#1a1500;background:var(--accent);
+  border-radius:999px;padding:3px 9px;
+}
+.pro-badge.dark{color:var(--accent);background:#1a1500;border:1px solid #4a3c07}
+.user-pro .chip{border-color:var(--accent);color:var(--accent)}
+.pro-only.locked{
+  position:relative;border:1px dashed #4a3c07;background:#0f0d02;
+}
+.pro-only.locked .pro-hide{
+  filter:blur(3.5px);opacity:.5;pointer-events:none;user-select:none;
+}
+.pro-gate{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;text-align:center;padding:16px;background:rgba(5,5,6,.72);border-radius:var(--radius);
+}
+.pro-gate strong{font-size:14.5px}
+.pro-gate span{font-size:13px;color:var(--muted);max-width:34ch}
+
+.tabs{
+  display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;
+  border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch;
+}
+.tab{
+  white-space:nowrap;font-size:13.5px;font-weight:600;color:var(--muted);
+  padding:9px 13px;border-radius:9px 9px 0 0;border-bottom:2px solid transparent;
+}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--accent);border-bottom-color:var(--accent);background:#12121a}
+.tabpane{display:none}
+.tabpane.on{display:block;animation:fade .2s ease}
+
+.method{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.method h4{margin:0 0 4px;font-size:16px;letter-spacing:-.2px}
+.method .sub{font-size:13px;color:var(--muted);margin-bottom:10px}
+.method ol,.method ul{margin:0 0 10px;padding-left:20px;font-size:14.5px;color:#d6d6db}
+.method li{margin-bottom:6px}
+.chipset{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.mini{
+  font-size:12.5px;font-weight:600;border:1px solid var(--line);border-radius:999px;
+  padding:5px 11px;background:var(--surface2);color:#d6d6db;
+}
+.mini.on{border-color:var(--accent);color:var(--accent)}
+
+.timer{font-variant-numeric:tabular-nums;font-size:34px;font-weight:800;letter-spacing:-1px;margin:6px 0}
+.timer.run{color:var(--accent)}
+
+.flash{
+  min-height:120px;border:1px solid var(--line);border-radius:var(--radius);background:#000;
+  padding:20px;display:flex;flex-direction:column;justify-content:center;gap:8px;
+}
+.flash .front{font-size:18px;font-weight:700}
+.flash .back{font-size:15px;color:var(--accent);display:none}
+.flash.rev .back{display:block}
+.flash .qcount{font-size:12px;color:var(--muted)}
+
+.plan-7{display:grid;gap:9px}
+.pday{display:flex;gap:11px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:12px}
+.pday b{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;font-size:12.5px;color:var(--accent)}
+.pday p{margin:0;font-size:14px;color:#d6d6db}
+.pday span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+
+.statrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.stat b{display:block;font-size:24px;font-weight:800;letter-spacing:-.5px;color:var(--accent)}
+.stat span{font-size:12.5px;color:var(--muted)}
+
+.pro-hero{
+  border:1px solid #4a3c07;border-radius:16px;
+  background:linear-gradient(150deg,#1a1500,#0b0b0d 60%);padding:22px;margin-bottom:16px;
+}
+.pro-hero h2{margin:10px 0 6px;font-size:clamp(20px,3.6vw,26px);letter-spacing:-.6px}
+.pro-hero p{font-size:14.5px;color:#c9c9d0;max-width:64ch}
+.price-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.pcard{
+  flex:1;min-width:190px;background:rgba(0,0,0,.45);border:1px solid var(--line);
+  border-radius:13px;padding:16px;
+}
+.pcard.hi{border-color:var(--accent)}
+.pcard .pv{font-size:25px;font-weight:800;letter-spacing:-1px;margin:5px 0 9px}
+.pcard .pv small{font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:0}
+
+.pro-toggle{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.switch{
+  width:46px;height:26px;border-radius:99px;background:#2a2a30;border:1px solid var(--line);
+  position:relative;flex-shrink:0;transition:background .2s;
+}
+.switch::after{
+  content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;
+  background:#8a8a92;transition:transform .2s,background .2s;
+}
+.switch.on{background:#4a3c07}
+.switch.on::after{transform:translateX(20px);background:var(--accent)}
+.sw-label{font-size:14px;font-weight:600}
+
+/* ---------- explicação final ---------- */
+#about-site{
+  border-top:1px solid var(--line);background:#050506;padding:38px 16px 30px;margin-top:10px;
+}
+#about-site .in{max-width:1000px;margin:0 auto}
+.about-tag{
+  display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);border:1px solid #4a3c07;background:#1a1500;
+  padding:5px 11px;border-radius:999px;margin-bottom:12px;
+}
+#about-site h2{font-size:clamp(21px,4vw,28px);letter-spacing:-.6px;margin-bottom:10px}
+.about-lead{color:#c9c9d0;font-size:15.5px;max-width:78ch;margin-bottom:24px}
+.about-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.about-block{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;
+}
+.about-block h3{
+  color:var(--accent);text-transform:none;letter-spacing:-.2px;font-size:16px;margin-bottom:8px;
+}
+.about-block p{margin:0;font-size:14.5px;color:#c9c9d0}
+.about-block b{color:var(--text)}
+.about-steps{margin:0;padding-left:20px;font-size:14.5px;color:#c9c9d0}
+.about-steps li{margin-bottom:7px}
+.about-cta{
+  margin-top:22px;border:1px solid #2c2c31;border-radius:var(--radius);
+  background:linear-gradient(180deg,#111112,#0a0a0b);padding:20px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px;
+}
+.about-cta p{margin:0;flex:1;min-width:200px;font-size:15px;color:#e2e2e6}
+
+/* ---------- limite grátis ---------- */
+.counter{
+  display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;
+  border:1px solid #3a3a40;border-radius:999px;padding:5px 12px;color:#d6d6db;background:var(--surface);
+}
+.counter b{color:var(--accent)}
+.counter.low{border-color:#6b5209;color:#f0d488}
+.counter.low b{color:var(--accent)}
+.counter.out{border-color:#7a2929;color:#ff9d9d}
+.counter.out b{color:var(--err)}
+
+.blockbox{
+  margin-top:14px;border:1px solid #6b5209;border-radius:var(--radius);
+  background:linear-gradient(180deg,#171300,#0d0d0f);padding:20px;
+}
+.blockbox h4{margin:0 0 8px;font-size:18px;letter-spacing:-.3px}
+.blockbox p{font-size:14.5px;color:#c9c9d0;margin-bottom:14px}
+.blockbox .row{margin-top:0}
+.lockbadge{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;
+  color:#f0d488;background:#1a1500;border:1px solid #4a3c07;border-radius:999px;padding:4px 10px;margin-bottom:10px;
+}
+.bar-free{
+  height:7px;border-radius:99px;background:#1c1c20;overflow:hidden;margin:10px 0 6px;
+}
+.bar-free i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s ease}
+.bar-free.out i{background:var(--err)}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #00000055;border-top-color:var(--accent-ink);border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hidden{display:none !important}
+@media (max-width:520px){
+  .bar{padding:8px 12px}
+  main{padding:14px 12px 80px}
+  .hide-sm{display:none}
+  .cta .btn{flex:1;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <button class="logo" data-go="home">Nota<b>10</b></button>
+    <div class="sp"></div>
+    <span class="chip hide-sm" id="userChip" hidden></span>
+    <button class="btn ghost hide-sm" data-go="estudos">Estudos</button>
+    <button class="btn ghost hide-sm" data-go="planos">Planos</button>
+    <button class="btn primary" id="authBtn">Entrar</button>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HOME ================= -->
+  <section class="view on" id="v-home">
+    <div class="hero">
+      <span class="tag">De graça · sem instalar</span>
+      <h1>Sua lição de casa<br>resolvida em segundos.</h1>
+      <p class="tagline">O <strong>Nota10</strong> responde suas perguntas por matéria, mostra o passo a passo e ainda lê a questão direto da foto do caderno. Simples, leve e rápido — no celular ou no computador.</p>
+      <div class="cta">
+        <button class="btn primary" data-go="estudos">Começar agora</button>
+        <button class="btn" data-go="camera">Ler questão por foto</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Resposta rápida</h3>
+        <p>Pergunta digitada, resposta objetiva com resolução passo a passo em segundos.</p>
+      </div>
+      <div class="card">
+        <h3>Foto da questão</h3>
+        <p>Aponte a câmera para o caderno ou livro e a pergunta entra sozinha — só com sua permissão.</p>
+      </div>
+      <div class="card">
+        <h3>Por matéria</h3>
+        <p>Matemática, Português, Física, Biologia e mais. Organizado como apostila.</p>
+      </div>
+      <div class="card">
+        <h3>Conta do Google ou manual</h3>
+        <p>Entre em um toque com o Google ou crie conta com e-mail e senha. Seu progresso fica salvo.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Como funciona</h2>
+      <ol class="steps">
+        <li><strong>Escolha a matéria</strong><span>Ou vá direto para a pergunta, sem cadastro para testar.</span></li>
+        <li><strong>Digite ou fotografe</strong><span>Escreva a questão ou tire foto — o app lê o texto pra você.</span></li>
+        <li><strong>Receba a resposta</strong><span>Resolução passo a passo e o resultado final destacado.</span></li>
+        <li><strong>Pratique</strong><span>Veja dicas da matéria e exemplos parecidos pra fixar o conteúdo.</span></li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2>Feito para o dia a dia da escola</h2>
+      <div class="cards">
+        <div class="card"><h3>Leve de verdade</h3><p>Funciona no navegador, sem instalar nada e sem gastar memória do aparelho.</p></div>
+        <div class="card"><h3>Cabe no bolso</h3><p>Tela pensada primeiro para o celular, no intervalo entre uma aula e outra.</p></div>
+        <div class="card"><h3>Estuda com consciência</h3><p>Mostra o caminho da resolução — pra entender, não só copiar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ESTUDOS ================= -->
+  <section class="view" id="v-estudos">
+    <h1 style="font-size:clamp(22px,4.4vw,30px)">Estudos</h1>
+    <p class="lead">Escolha a matéria, escreva a questão e receba a resposta com o passo a passo.</p>
+
+    <div class="section" style="margin-top:18px">
+      <h3>1. Matéria</h3>
+      <div class="grid-subj" id="subjectGrid"></div>
+    </div>
+
+    <div class="panel">
+      <label class="f" for="q">2. Sua pergunta</label>
+      <textarea id="q" placeholder="Ex.: Calcule a área de um triângulo de base 8 cm e altura 5 cm."></textarea>
+      <div class="bar-free" id="freeBar"><i id="freeBarFill" style="width:0%"></i></div>
+      <div class="row">
+        <button class="btn primary" id="solveBtn"><span id="solveLabel">Resolver</span></button>
+        <button class="btn" data-go="camera">📷 Usar foto da questão</button>
+        <button class="btn ghost" id="clearBtn">Limpar</button>
+        <span class="counter" id="counter"></span>
+      </div>
+      <p class="hint">Funciona melhor com a pergunta completa. Quando for conta, escreva os números exatamente como estão no enunciado.</p>
+    </div>
+
+    <div class="blockbox hidden" id="blockBox"></div>
+
+    <div class="answer hidden" id="answerBox"></div>
+
+    <div class="section">
+      <h2>Dicas para estudar melhor</h2>
+      <div class="cards" id="tips"></div>
+    </div>
+  </section>
+
+  <!-- ================= CÂMERA ================= -->
+  <section class="view" id="v-camera">
+    <h1 style="font-size:clamp(22px,4.4vw,30px)">Foto da questão</h1>
+    <p class="lead">Aponte a câmera para a pergunta do caderno ou do livro. O texto entra no campo de estudos automaticamente.</p>
+
+    <div class="panel">
+      <p class="tiny" style="margin-bottom:12px">⚠️ A câmera só liga com a sua permissão. Nada é enviado para lugar nenhum — a leitura acontece no seu aparelho.</p>
+
+      <div id="camIdle">
+        <video id="video" class="hidden" playsinline></video>
+        <div class="row">
+          <button class="btn primary" id="camOn">Ligar câmera</button>
+          <button class="btn hidden" id="camShot">Capturar</button>
+          <button class="btn ghost hidden" id="camOff">Desligar</button>
+        </div>
+        <div class="or">ou</div>
+        <input type="file" id="fileIn" accept="image/*" capture="environment" class="hidden">
+        <button class="btn" id="fileBtn">Enviar uma foto do aparelho</button>
+      </div>
+
+      <div id="camResult" class="hidden">
+        <img class="prev" id="preview" alt="Foto da questão">
+        <div class="row">
+          <button class="btn primary" id="toStudies">Usar no Estudos</button>
+          <button class="btn ghost" id="retryCam">Tirar outra</button>
+        </div>
+      </div>
+
+      <div class="msg" id="camMsg"></div>
+      <p class="hint">Leitura automática de texto disponível nos navegadores compatíveis. Se não funcionar no seu, basta digitar a questão — o resultado é o mesmo.</p>
+    </div>
+  </section>
+
+  <!-- ================= CATEGORIAS ================= -->
+  <section class="view" id="v-categorias">
+    <h1 style="font-size:clamp(22px,4.4vw,30px)">Matérias e conteúdo</h1>
+    <p class="lead">Tudo organizado por área, como uma apostila: toque na matéria para ver os assuntos.</p>
+    <div class="section" style="margin-top:18px" id="catList"></div>
+  </section>
+
+  <!-- ================= EXERCÍCIOS ================= -->
+  <section class="view" id="v-exercicios">
+    <h1 style="font-size:clamp(22px,4.4vw,30px)">Treino rápido</h1>
+    <p class="lead">Perguntas de exemplo para aquecer antes da prova. Toque em uma para mandar direto pro Estudos.</p>
+    <div class="section" id="exList"></div>
+  </section>
+
+  <!-- ================= PRO ================= -->
+  <section class="view" id="v-pro">
+    <h1 style="font-size:clamp(22px,4.4vw,30px)">Métodos de estudo <span class="pro-badge">Pro</span></h1>
+    <p class="lead">Técnicas de estudo que realmente funcionam, com cronômetro, revisão programada e simulados — tudo dentro do Nota10.</p>
+
+    <div class="pro-hero" id="proHero">
+      <span class="pro-badge dark">Nota10 Pro</span>
+      <h2 id="proHeroTitle">Você está no plano grátis</h2>
+      <p id="proHeroText">O Pro libera os métodos avançados de estudo, o caderno de questões, atalhos de uso e perguntas sem limite. Preço de lançamento: <strong>R$ 14,90/mês</strong> ou <strong>R$ 119,00/ano</strong> (equivale a dois meses grátis).</p>
+      <div class="price-row" id="proPriceRow">
+        <div class="pcard">
+          <span class="tiny">Mensal</span>
+          <div class="pv">R$ 14,90<small> /mês</small></div>
+          <button class="btn" id="subMonth">Escolher mensal</button>
+        </div>
+        <div class="pcard hi">
+          <span class="tiny">Anual · mais econômico</span>
+          <div class="pv">R$ 119,00<small> /ano</small></div>
+          <button class="btn primary" id="subYear">Escolher anual</button>
+        </div>
+      </div>
+      <div class="pro-toggle">
+        <button class="switch" id="proSwitch" aria-label="Alternar Pro"></button>
+        <span class="sw-label" id="proSwitchLabel">Pro desativado</span>
+      </div>
+      <p class="hint" id="proNote">Modo demonstração: a liberação vale só neste aparelho e não há cobrança. A tela toda fica marcada como Pro quando ativo.</p>
+    </div>
+
+    <div class="tabs" id="proTabs">
+      <button class="tab on" data-tab="metodos">Métodos</button>
+      <button class="tab" data-tab="pomodoro">Pomodoro</button>
+      <button class="tab" data-tab="revisao">Revisão espaçada</button>
+      <button class="tab" data-tab="flash">Flashcards</button>
+      <button class="tab" data-tab="simulado">Simulado</button>
+      <button class="tab" data-tab="caderno">Meu caderno</button>
+      <button class="tab" data-tab="facil">Facilidades</button>
+    </div>
+
+    <div class="tabpane on" id="tp-metodos">
+      <div class="method">
+        <h4>1. Revisão espaçada (a mais eficaz)</h4>
+        <p class="sub">Estudar no dia certo vale mais que estudar muito de uma vez.</p>
+        <ol>
+          <li><b>Dia 0</b> — estude o conteúdo novo e responda 3 perguntas sobre ele no Nota10.</li>
+          <li><b>Dia 1</b> — reveja sem olhar o caderno. Só confira depois de tentar.</li>
+          <li><b>Dia 3</b> — refaça as mesmas questões e compare com a primeira tentativa.</li>
+          <li><b>Dia 7</b> — explique o assunto em voz alta, como se ensinasse alguém.</li>
+          <li><b>Dia 15 e Dia 30</b> — revisão final antes da prova.</li>
+        </ol>
+        <p class="sub">Use a aba <b>Revisão espaçada</b>: o app monta a fila com essas datas para você.</p>
+      </div>
+      <div class="method">
+        <h4>2. Pomodoro adaptado para lição de casa</h4>
+        <p class="sub">Blocos de foco com pausa pequena, respeitando o tempo de atenção.</p>
+        <ul>
+          <li>25 min de foco + 5 min de pausa. Depois de 4 blocos, pare 20 min.</li>
+          <li>No bloco de foco: celular longe, só a matéria aberta.</li>
+          <li>Na pausa: levante, beba água. Não abra rede social — a pausa vira buraco.</li>
+          <li>Tarefa longa? Quebre em 2 ou 3 blocos, um por matéria.</li>
+        </ul>
+        <p class="sub">O cronômetro está pronto na aba <b>Pomodoro</b>.</p>
+      </div>
+      <div class="method">
+        <h4>3. Prática ativa (recuperação)</h4>
+        <p class="sub">Ler de novo dá sensação de saber. Responder é o que realmente fixa.</p>
+        <ol>
+          <li>Feche o caderno e escreva tudo o que lembra em 3 minutos.</li>
+          <li>Só então abra e compare — o que faltou é o que precisa revisar.</li>
+          <li>Transforme cada erro em uma pergunta e mande no Nota10.</li>
+        </ol>
+      </div>
+      <div class="method">
+        <h4>4. Autoexplicação (método Feynman)</h4>
+        <p class="sub">Se você não consegue explicar simples, ainda não entendeu.</p>
+        <ol>
+          <li>Escolha o assunto e explique em voz alta, como para um colega de 10 anos.</li>
+          <li>Onde travar, é ali que falta conteúdo — volte só nesse ponto.</li>
+          <li>Reescreva mais simples e use uma comparação do dia a dia.</li>
+        </ol>
+      </div>
+      <div class="method">
+        <h4>5. Intercalação (misturar matérias)</h4>
+        <p class="sub">Estudar 3 matérias em vez de 3 horas na mesma é mais eficiente.</p>
+        <ul>
+          <li>Monte um bloco com 2 matérias parecidas (Matemática + Física) e 1 diferente.</li>
+          <li>Alterne a cada 25 a 40 minutos, sem misturar dentro do mesmo bloco.</li>
+          <li>Na véspera da prova, misture as questões — é assim que a prova chega.</li>
+        </ul>
+      </div>
+      <div class="method">
+        <h4>6. Mapas mentais e resumo de 5 linhas</h4>
+        <p class="sub">Resumir é a prova de que você entendeu a estrutura da matéria.</p>
+        <ol>
+          <li>Coloque o tema no centro e ramifique em até 6 ideias principais.</li>
+          <li>De cada ramo, puxe 2 ou 3 detalhes com palavras-chave.</li>
+          <li>Feche com um resumo de 5 linhas, sem consultar o mapa.</li>
+        </ol>
+      </div>
+      <div class="method">
+        <h4>7. Simulado em condição de prova</h4>
+        <p class="sub">Treinar sob pressão evita o branco na hora que importa.</p>
+        <ul>
+          <li>Tempo cronometrado, sem consulta e sem pausa.</li>
+          <li>Comece pelas fáceis: garante pontos e ganha confiança.</li>
+          <li>Corrija depois e refaça só as que errou, dois dias depois.</li>
+        </ul>
+        <p class="sub">A aba <b>Simulado</b> monta a prova com correção automática.</p>
+      </div>
+      <div class="method">
+        <h4>8. Plano de 7 dias antes da prova</h4>
+        <p class="sub">Uma semana bem dividida vence uma noite inteira em claro.</p>
+        <div class="plan-7">
+          <div class="pday"><b>D1</b><p>Mapeie a matéria<span>Liste os assuntos que vão cair e marque os que você não domina.</span></p></div>
+          <div class="pday"><b>D2</b><p>Atacar os fracos<span>Só os assuntos marcados, com o Nota10 resolvendo e explicando.</span></p></div>
+          <div class="pday"><b>D3</b><p>Revisar os fortes<span>Confirme o que já sabe, rápido, sem aprofundar.</span></p></div>
+          <div class="pday"><b>D4</b><p>Resolver exercícios<span>Misture as matérias, em ritmo de prova.</span></p></div>
+          <div class="pday"><b>D5</b><p>Simulado completo<span>Cronometrado, sem consulta, sentado como na prova.</span></p></div>
+          <div class="pday"><b>D6</b><p>Corrigir e fechar lacunas<span>Só as questões erradas — nada de conteúdo novo.</span></p></div>
+          <div class="pday"><b>D7</b><p>Revisão leve e descanso<span>Resumo de 5 linhas por matéria e durma cedo.</span></p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpane" id="tp-pomodoro">
+      <div class="method">
+        <h4>Cronômetro Pomodoro</h4>
+        <p class="sub">Foco e pausa no tempo certo. Escolha o bloco e aperte iniciar.</p>
+        <div class="chipset">
+          <button class="mini on" data-pom="25">Foco 25 min</button>
+          <button class="mini" data-pom="5">Pausa 5 min</button>
+          <button class="mini" data-pom="15">Pausa longa 15 min</button>
+          <button class="mini" data-pom="45">Bloco longo 45 min</button>
+        </div>
+        <div class="timer" id="pomTime">25:00</div>
+        <div class="row">
+          <button class="btn primary" id="pomStart">Iniciar</button>
+          <button class="btn" id="pomPause">Pausar</button>
+          <button class="btn ghost" id="pomReset">Zerar</button>
+          <button class="btn ghost" id="pomDone">Concluir bloco</button>
+        </div>
+        <p class="hint" id="pomMsg">Blocos concluídos hoje: <b id="pomCount">0</b></p>
+        <p class="hint">Durante o foco: celular virado para baixo e uma matéria só na mesa.</p>
+      </div>
+    </div>
+
+    <div class="tabpane" id="tp-revisao">
+      <div class="method">
+        <h4>Fila de revisão espaçada</h4>
+        <p class="sub">O app guarda o que você estudou e mostra quando revisar. Concluído hoje: <b id="revDone">0</b>.</p>
+        <div id="revList"></div>
+        <div class="row">
+          <input type="text" id="revTopic" placeholder="O que você estudou agora? Ex.: Equação do 1º grau">
+          <button class="btn primary" id="revAdd">Adicionar à fila</button>
+        </div>
+        <p class="hint">Cada item entra automaticamente com os dias 1, 3, 7, 15 e 30 marcados para revisão.</p>
+      </div>
+    </div>
+
+    <div class="tabpane" id="tp-flash">
+      <div class="method">
+        <h4>Flashcards</h4>
+        <p class="sub">Pergunta de um lado, resposta do outro. Estude com o conteúdo das matérias.</p>
+        <div class="chipset" id="flashSubjects"></div>
+        <div class="flash" id="flashCard" style="margin-top:12px">
+          <span class="qcount" id="flashPos">Cartão 1 de 1</span>
+          <span class="front" id="flashFront">Escolha uma matéria acima</span>
+          <span class="back" id="flashBack"></span>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="flashFlip">Mostrar resposta</button>
+          <button class="btn" id="flashNext">Próximo cartão</button>
+          <button class="btn ghost" id="flashShuffle">Embaralhar</button>
+        </div>
+        <p class="hint">Errou? Marque a matéria na fila de revisão e refaça amanhã.</p>
+      </div>
+    </div>
+
+    <div class="tabpane" id="tp-simulado">
+      <div class="method">
+        <h4>Simulado por matéria</h4>
+        <p class="sub">Cronometrado, com correção automática no fim.</p>
+        <div id="simSetup">
+          <div class="chipset" id="simSubjects"></div>
+          <div class="row">
+            <input type="text" id="simCustom" placeholder="Ou escreva sua própria questão para a prova">
+            <button class="btn" id="simAdd">Adicionar questão</button>
+          </div>
+          <div class="row">
+            <button class="btn primary" id="simStart">Iniciar simulado</button>
+          </div>
+          <p class="hint" id="simSetupMsg">Selecionadas: <b>0</b> questões. Tempo sugerido: 5 minutos.</p>
+        </div>
+        <div id="simRun" class="hidden">
+          <div class="timer run" id="simClock">05:00</div>
+          <p class="sub" id="simProgress">Questão 1 de 1</p>
+          <p id="simQuestion" style="font-weight:600;font-size:16px"></p>
+          <div class="row">
+            <input type="text" id="simAns" placeholder="Sua resposta ou cálculo">
+            <button class="btn primary" id="simNext">Responder</button>
+            <button class="btn ghost" id="simFinish">Encerrar e corrigir</button>
+          </div>
+          <p class="hint" id="simFeedback"></p>
+        </div>
+        <div id="simResult" class="hidden"></div>
+      </div>
+    </div>
+
+    <div class="tabpane" id="tp-caderno">
+      <div class="method">
+        <h4>Meu caderno de questões</h4>
+        <p class="sub">Tudo o que você salvou fica aqui: <b id="nbCount">0</b> questões guardadas.</p>
+        <div class="statrow">
+          <div class="stat"><b id="stTotal">0</b><span>Perguntas guardadas</span></div>
+          <div class="stat"><b id="stRevisar">0</b><span>Assuntos na revisão</span></div>
+          <div class="stat"><b id="stPom">0</b><span>Blocos de foco hoje</span></div>
+          <div class="stat"><b id="stDays">0</b><span>Dias seguidos estudando</span></div>
+        </div>
+        <div id="nbList"></div>
+        <div class="row">
+          <input type="text" id="nbTopic" placeholder="Assunto estudado hoje">
+          <button class="btn primary" id="nbAdd">Guardar no caderno</button>
+          <button class="btn ghost" id="nbClearNotes">Limpar assuntos</button>
+        </div>
+        <p class="hint">Salve qualquer pergunta do Estudos tocando em <b>Salvar no caderno</b> depois da resposta.</p>
+      </div>
+    </div>
+
+    <div class="tabpane" id="tp-facil">
+      <div class="method">
+        <h4>Facilidades de uso do Pro</h4>
+        <p class="sub">Atalhos que economizam tempo na hora de estudar.</p>
+        <ul>
+          <li><b>Perguntas sem limite</b> — sem contador e sem bloqueio.</li>
+          <li><b>Salvar no caderno</b> — um toque guarda a pergunta e a resposta.</li>
+          <li><b>Copiar resposta</b> — leva a resolução pronta para o trabalho ou o caderno.</li>
+          <li><b>Histórico das últimas perguntas</b> — reabra o que já estudou sem digitar de novo.</li>
+          <li><b>Tema claro e escuro</b> — bom de dia, confortável de noite.</li>
+          <li><b>Texto maior</b> — melhora a leitura em tela pequena.</li>
+        </ul>
+      </div>
+      <div class="method">
+        <h4>Ajustes rápidos</h4>
+        <div class="pro-toggle">
+          <button class="switch" id="swTheme" aria-label="Alternar tema"></button>
+          <span class="sw-label">Tema claro</span>
+        </div>
+        <div class="pro-toggle">
+          <button class="switch" id="swBig" aria-label="Alternar texto grande"></button>
+          <span class="sw-label">Texto maior</span>
+        </div>
+        <p class="hint">Os ajustes ficam salvos neste aparelho e valem em todas as telas.</p>
+      </div>
+      <div class="method">
+        <h4>Histórico recente</h4>
+        <div id="histList"><p class="sub" style="margin:0">Nada por aqui ainda. Faça uma pergunta no Estudos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PLANOS ================= -->
+  <section class="view" id="v-planos">
+    <h1 style="font-size:clamp(22px,4.4vw,30px)">Planos</h1>
+    <p class="lead">Comece de graça. Se precisar de mais, o Pro destrava os métodos avançados de estudo e as facilidades de uso.</p>
+
+    <div class="section" style="margin-top:16px">
+      <div class="plans">
+        <div class="plan">
+          <h3 style="text-transform:none;letter-spacing:-.2px;color:var(--text);font-size:17px">Grátis</h3>
+          <div class="p">R$ 0<small> /sempre</small></div>
+          <ul>
+            <li>5 perguntas sem conta</li>
+            <li>Perguntas liberadas com login</li>
+            <li>Foto da questão pela câmera</li>
+            <li>Todas as matérias e o treino rápido</li>
+          </ul>
+          <button class="btn" data-go="estudos">Começar</button>
+        </div>
+        <div class="plan hi">
+          <h3 style="text-transform:none;letter-spacing:-.2px;color:var(--text);font-size:17px">Nota10 Pro <span class="pro-badge">novo</span></h3>
+          <div class="p">R$ 14,90<small> /mês · ou R$ 119,00/ano</small></div>
+          <ul>
+            <li>Métodos avançados de estudo</li>
+            <li>Pomodoro, revisão espaçada e simulados</li>
+            <li>Salvar questões e montar seu caderno</li>
+            <li>Atalhos, histórico e temas</li>
+            <li>Sem limite de perguntas</li>
+          </ul>
+          <button class="btn primary" id="proSubBtn">Assinar o Pro</button>
+        </div>
+      </div>
+      <p class="hint">O Pro está em modo de demonstração: a liberação acontece neste aparelho e ainda não há cobrança real. Quando o pagamento entrar no ar, quem assinar continua exatamente como está.</p>
+    </div>
+  </section>
+
+
+  <!-- ================= SOBRE ================= -->
+  <section class="view" id="v-sobre">
+    <h1 style="font-size:clamp(22px,4.4vw,30px)">Sobre o Nota10</h1>
+    <p class="lead">O Nota10 é um assistente de estudos simples e direto: você pergunta, ele explica. Sem menus escondidos, sem instalação.</p>
+    <div class="cards">
+      <div class="card"><h3>Nossa missão</h3><p>Ajudar o aluno a entender a matéria e ganhar tempo, com programas de treino para melhorar o desempenho nas atividades escolares.</p></div>
+      <div class="card"><h3>Privacidade</h3><p>A câmera é usada só quando você autoriza. Fotos ficam no seu aparelho e podem ser apagadas por você a qualquer momento.</p></div>
+      <div class="card"><h3>Leve e rápido</h3><p>Feito para rodar bem até em celular mais simples e em conexões lentas.</p></div>
+    </div>
+    <p class="tiny" style="margin-top:18px">Conteúdo educativo. Use as respostas para aprender — sempre confira com o professor quando tiver dúvida.</p>
+  </section>
+</main>
+
+<!-- ================= EXPLICAÇÃO FINAL ================= -->
+<section id="about-site">
+  <div class="in">
+    <span class="about-tag">Entenda o Nota10</span>
+    <h2>O que é este site</h2>
+    <p class="about-lead">O Nota10 é um assistente escolar para tirar dúvidas de lição de casa e responder perguntas por matéria, direto no navegador. Ele nasceu de um problema bem comum: a tarefa travada às dez da noite, sem ninguém para ajudar. Em vez de um monte de menus, o Nota10 faz uma coisa só e faz direito — você escreve ou fotografa a questão e recebe a resposta com o caminho da resolução.</p>
+
+    <div class="about-cols">
+      <div class="about-block">
+        <h3>Para quem é</h3>
+        <p>Para estudantes do ensino fundamental e médio que precisam de ajuda rápida na tarefa, para pais que acompanham o estudo em casa e para quem está revisando conteúdo para prova.</p>
+      </div>
+      <div class="about-block">
+        <h3>O que ele resolve</h3>
+        <p>Contas de matemática, interpretação de texto, regras de gramática, fórmulas de física, reações químicas, resumos de história e geografia, vocabulário de inglês, regras de esporte e conteúdo de artes — organizado por matéria, como uma apostila.</p>
+      </div>
+      <div class="about-block">
+        <h3>Como funciona, passo a passo</h3>
+        <ol class="about-steps">
+          <li><b>Escolha a matéria</b> — cada uma tem dicas próprias de estudo.</li>
+          <li><b>Escreva ou fotografe</b> — a câmera lê o texto do caderno quando você autoriza.</li>
+          <li><b>Toque em Resolver</b> — a resposta sai em segundos, com o raciocínio dividido em etapas e o resultado destacado.</li>
+          <li><b>Confira e pratique</b> — use o treino rápido com questões de exemplo para fixar o conteúdo.</li>
+        </ol>
+      </div>
+      <div class="about-block">
+        <h3>O que você precisa para usar</h3>
+        <p>Nada além de um navegador. Funciona no celular e no computador, não ocupa espaço no aparelho e abre em qualquer conexão. Sem conta, você tem 5 perguntas grátis para experimentar; a partir daí basta criar uma conta com Google ou e-mail — continua de graça.</p>
+      </div>
+      <div class="about-block">
+        <h3>Como as respostas são feitas</h3>
+        <p>O Nota10 reconhece o tipo de questão e monta a resolução por regras de cada matéria — porcentagem, área, equação de primeiro grau, velocidade média, entre outras. Nas perguntas abertas, ele devolve um roteiro de resolução e dicas da disciplina. É tudo processado no próprio navegador, por isso a resposta é instantânea e nada sai do seu aparelho.</p>
+      </div>
+      <div class="about-block">
+        <h3>Nosso compromisso</h3>
+        <p>O objetivo é fazer você <b>entender</b> a matéria, não apenas copiar a resposta. Por isso toda resolução mostra as etapas e vem com o recado de conferir com o professor ou com o material da aula. A câmera só liga com sua permissão, os dados de estudo ficam no seu aparelho e o conteúdo acompanha o ciclo do ano escolar — volta às aulas, provas, feira de ciências, vestibular e recuperação.</p>
+      </div>
+    </div>
+
+    <div class="about-cta">
+      <p>Pronto para começar? São 5 perguntas grátis, sem cadastro.</p>
+      <button class="btn primary" data-go="estudos">Começar agora</button>
+      <button class="btn" data-go="camera">Ler questão por foto</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>© <span id="yr"></span> Nota10</span>
+    <span class="hide-sm">Estudos na palma da mão</span>
+    <span class="sp"></span>
+    <button class="btn ghost" data-go="categorias">Matérias</button>
+    <button class="btn ghost" data-go="exercicios">Treino</button>
+    <button class="btn ghost" data-go="sobre">Sobre</button>
+    <button class="btn ghost hide-sm" data-go="planos">Planos</button>
+  </div>
+</footer>
+
+<!-- ================= MODAL AUTH ================= -->
+<div class="overlay" id="ovl">
+  <div class="modal">
+    <button class="close" id="closeOvl" aria-label="Fechar">×</button>
+    <div id="authView">
+      <h2>Entrar no Nota10</h2>
+      <p class="sub">Salve seu progresso e continue de onde parou.</p>
+      <button class="btn" id="googleBtn">
+        <svg width="17" height="17" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.6 30.1.5 24 .5 14.6.5 6.5 5.9 2.6 13.7l7.9 6.1C12.4 13.9 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.2-3.2-.5-4.7H24v9h12.7c-.6 3-2.3 5.6-4.8 7.3l7.7 6C44 38.4 46.5 32 46.5 24.5z"/><path fill="#FBBC05" d="M10.5 28.2c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.1 0 19.9 0 23.5s.9 7.4 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 47c6.1 0 11.2-2 15-5.5l-7.7-6c-2.1 1.4-4.8 2.3-7.3 2.3-6.3 0-11.6-4.4-13.5-10.3l-7.9 6.1C6.5 42.1 14.6 47 24 47z"/></svg>
+        Continuar com Google
+      </button>
+      <div class="or">ou com e-mail</div>
+      <div id="loginForm">
+        <input type="text" id="liEmail" placeholder="Seu e-mail" autocomplete="email">
+        <input type="text" id="liPass" placeholder="Sua senha" autocomplete="current-password" style="-webkit-text-security:disc">
+        <div class="msg" id="liMsg"></div>
+        <button class="btn primary" id="liBtn">Entrar</button>
+        <button class="btn ghost" id="toSignup">Não tenho conta — criar agora</button>
+      </div>
+      <div id="signForm" class="hidden">
+        <input type="text" id="suName" placeholder="Seu nome" autocomplete="name">
+        <input type="text" id="suEmail" placeholder="Seu e-mail" autocomplete="email">
+        <input type="text" id="suPass" placeholder="Crie uma senha (mín. 6 caracteres)" style="-webkit-text-security:disc">
+        <div class="msg" id="suMsg"></div>
+        <button class="btn primary" id="suBtn">Criar conta</button>
+        <button class="btn ghost" id="toLogin">Já tenho conta — entrar</button>
+      </div>
+      <p class="tiny" id="authNote" style="margin-top:6px"></p>
+    </div>
+
+    <div id="loggedView" class="hidden">
+      <h2>Olá, <span id="uName">aluno</span> 👋</h2>
+      <p class="sub" id="uMail"></p>
+      <p class="tiny">Entre na aba <strong>Estudos</strong> para resolver suas questões.</p>
+      <button class="btn primary" data-go="estudos">Ir para Estudos</button>
+      <button class="btn ghost" id="logoutBtn">Sair da conta</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* =========================================================
+   Nota10 — app leve, sem bibliotecas externas.
+   Estrutura: dados → navegação → conta → estudos → câmera
+   ========================================================= */
+
+var $ = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+/* ---------- 1. DADOS ---------- */
+
+var SUBJECTS = [
+  { id:"mat",  nome:"Matemática",  icone:"➗", desc:"Contas, equações, geometria", cor:"#f5c518" },
+  { id:"por",  nome:"Português",   icone:"📖", desc:"Gramática, texto, interpretação", cor:"#4ea8ff" },
+  { id:"fis",  nome:"Física",      icone:"🧲", desc:"Movimento, força, energia", cor:"#b07cff" },
+  { id:"qui",  nome:"Química",     icone:"⚗️", desc:"Reações, átomos, misturas", cor:"#2ecc71" },
+  { id:"bio",  nome:"Biologia",    icone:"🧬", desc:"Células, corpo, ecologia", cor:"#38d39f" },
+  { id:"his",  nome:"História",    icone:"🏛️", desc:"Brasil, mundo, datas", cor:"#e08b5a" },
+  { id:"geo",  nome:"Geografia",   icone:"🌍", desc:"Mapas, clima, população", cor:"#57c2d6" },
+  { id:"ing",  nome:"Inglês",      icone:"🔤", desc:"Vocabulário e verbos", cor:"#ff7b9c" },
+  { id:"edf",  nome:"Ed. Física",  icone:"🏃", desc:"Esportes, saúde, regras", cor:"#9ad35d" },
+  { id:"art",  nome:"Artes",       icone:"🎨", desc:"Movimentos, cores, cultura", cor:"#c78bff" }
+];
+
+var CATEGORIES = [
+  { nome:"Matemática", assuntos:[
+      ["Frações","Soma, subtração e simplificação"],
+      ["Equações do 1º grau","Isolar o x passo a passo"],
+      ["Áreas e perímetros","Triângulos, quadrados e círculos"],
+      ["Porcentagem","Desconto, aumento e proporção"],
+      ["Regra de três","Grandezas diretas e inversas"]
+  ]},
+  { nome:"Português", assuntos:[
+      ["Classes de palavras","Substantivo, verbo, adjetivo e mais"],
+      ["Ortografia","Acentuação, uso de S, SS, C e Ç"],
+      ["Interpretação de texto","Ideia principal e inferência"],
+      ["Redação","Estrutura dissertativa e conclusão"],
+      ["Concordância","Verbal e nominal"]
+  ]},
+  { nome:"Ciências da Natureza", assuntos:[
+      ["Cinemática","Velocidade, tempo e distância"],
+      ["Leis de Newton","Força, massa e aceleração"],
+      ["Tabela periódica","Elementos e famílias"],
+      ["Ligações químicas","Iônica, covalente e metálica"],
+      ["Citologia","Célula animal e vegetal"]
+  ]},
+  { nome:"Ciências Humanas", assuntos:[
+      ["Brasil Colônia","Chegada e exploração"],
+      ["Revolução Industrial","Máquinas e mudanças sociais"],
+      ["Geopolítica","Blocos econômicos"],
+      ["Climas e relevo","Zonas e tipos de relevo"],
+      ["Urbanização","Cidades e migração"]
+  ]},
+  { nome:"Línguas e Artes", assuntos:[
+      ["Verb to be","Presente e passado"],
+      ["Simple past","Verbos regulares e irregulares"],
+      ["Vocabulário essencial","Palavras do dia a dia"],
+      ["Esportes e regras","Futebol, vôlei, basquete"],
+      ["Movimentos artísticos","Renascimento e modernismo"]
+  ]}
+];
+
+var TIPS = {
+  mat:[ "Comece pelas operações mais simples antes de montar a equação.", "Confira a resposta substituindo o valor de volta na conta.", "Desenhe a figura quando for geometria — ajuda muito." ],
+  por:[ "Leia a pergunta duas vezes antes de responder.", "Nas redações, use uma ideia por parágrafo.", "Em dúvida de escrita, pergunte pelo significado junto." ],
+  fis:[ "Anote primeiro os dados que o problema te dá.", "Escreva as unidades (m, s, N) sempre ao lado do número.", "Confira se a resposta faz sentido na vida real." ],
+  qui:[ "Balanceie a equação antes de calcular quantidades.", "Decore a tabela periódica pelas famílias, não isolada.", "Verifique o tipo de ligação pelo par de elementos." ],
+  bio:[ "Aprenda por comparação: célula animal x vegetal.", "Use desenhos e mapas mentais para os sistemas.", "Sempre relacione o conteúdo com o corpo humano." ],
+  his:[ "Monte uma linha do tempo com as datas principais.", "Entenda o contexto antes de memorizar a data.", "Resuma cada acontecimento em uma frase." ],
+  geo:[ "Use o mapa sempre que a pergunta citar país ou região.", "Compare clima e vegetação juntos.", "Guarde exemplos do Brasil para as provas." ],
+  ing:[ "Treine a frase em voz alta — fixa mais que decorar.", "Aprenda o verbo com um exemplo de frase.", "Cuidado com o sentido do phrasal verb." ],
+  edf:[ "Aprenda as regras pelo jogo, não pela lista.", "Relacione esporte e saúde no texto da prova.", "Saiba os nomes das posições de cada modalidade." ],
+  art:[ "Observe a obra antes de ler sobre ela.", "Ligue cada movimento artístico ao seu país.", "Anote as características que diferenciam cada estilo." ]
+};
+
+var EXERCISES = [
+  { m:"mat", q:"Calcule a área de um triângulo de base 8 cm e altura 5 cm.", d:"Geometria · médio" },
+  { m:"mat", q:"Quanto é 25% de 240?", d:"Porcentagem · fácil" },
+  { m:"mat", q:"Resolva: 3x + 7 = 22. Qual é o valor de x?", d:"Equação 1º grau · médio" },
+  { m:"por", q:"Explique a diferença entre substantivo próprio e substantivo comum, com exemplos.", d:"Classes de palavras · fácil" },
+  { m:"por", q:"Qual é a ideia central de um texto dissertativo-argumentativo?", d:"Redação · médio" },
+  { m:"fis", q:"Um carro percorre 150 km em 2 horas. Qual é a velocidade média?", d:"Cinemática · fácil" },
+  { m:"fis", q:"Enuncie as três leis de Newton com um exemplo de cada.", d:"Dinâmica · médio" },
+  { m:"qui", q:"Qual é a diferença entre transformação física e química? Cite um exemplo.", d:"Matéria · fácil" },
+  { m:"qui", q:"Balanceie a equação da fotossíntese e explique os reagentes.", d:"Reações · difícil" },
+  { m:"bio", q:"Cite três diferenças entre a célula animal e a célula vegetal.", d:"Citologia · médio" },
+  { m:"his", q:"Por que a vinda da família real ao Brasil em 1808 foi importante?", d:"Brasil Colônia · médio" },
+  { m:"geo", q:"Explique o que é um bloco econômico e dê dois exemplos.", d:"Geopolítica · fácil" },
+  { m:"ing", q:"Complete: She ___ (to study) every day. Explique a regra.", d:"Simple present · fácil" },
+  { m:"edf", q:"Quais são as regras básicas do vôlei de quadra?", d:"Esportes · fácil" }
+];
+
+/* ---------- 2. NAVEGAÇÃO ---------- */
+
+var VIEWS = {
+  home:"v-home", estudos:"v-estudos", camera:"v-camera", categorias:"v-categorias",
+  exercicios:"v-exercicios", planos:"v-planos", pro:"v-pro", sobre:"v-sobre"
+};
+var currentView = "home";
+
+function go(name){
+  if(!VIEWS[name]) { name = "home"; }
+  $$(".view").forEach(function(v){ v.classList.remove("on"); });
+  var el = document.getElementById(VIEWS[name]);
+  if(el) el.classList.add("on");
+  currentView = name;
+  if(location.hash !== "#"+name){ history.replaceState(null,"","#"+name); }
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(name === "camera"){ stopCam(); }
+  closeOvl();
+}
+
+document.addEventListener("click", function(e){
+  var t = e.target.closest("[data-go]");
+  if(t){ e.preventDefault(); go(t.getAttribute("data-go")); }
+});
+
+/* ---------- 3. TEMA POR ANO ---------- */
+
+/* O assunto de destaque do site acompanha o ciclo do ano:
+   a cada ano o foco muda, mantendo o conteúdo sempre atual. */
+function yearTheme(y){
+  var temas = [
+    { tema:"Volta às aulas",      foco:"Rotina de estudos e organização" },
+    { tema:"Provas bimestrais",   foco:"Revisão rápida por matéria" },
+    { tema:"Feira de ciências",   foco:"Projetos e pesquisa escolar" },
+    { tema:"Vestibular e ENEM",   foco:"Simulados e redação" },
+    { tema:"Recuperação",         foco:"Reforço dos pontos fracos" }
+  ];
+  return temas[y % temas.length];
+}
+
+/* ---------- 4. CONTA (Google ou manual) ---------- */
+
+var USER_KEY = "nota10.user";
+
+function saveUser(u){
+  try{ localStorage.setItem(USER_KEY, JSON.stringify(u)); }catch(e){}
+}
+function loadUser(){
+  try{
+    var raw = localStorage.getItem(USER_KEY);
+    return raw ? JSON.parse(raw) : null;
+  }catch(e){ return null; }
+}
+function clearUser(){ try{ localStorage.removeItem(USER_KEY); }catch(e){} }
+
+/* Contas manuais ficam guardadas localmente, sem enviar nada a servidor. */
+var ACC_KEY = "nota10.accounts";
+function accounts(){
+  try{ var r = localStorage.getItem(ACC_KEY); return r ? JSON.parse(r) : {}; }catch(e){ return {}; }
+}
+function saveAccounts(a){ try{ localStorage.setItem(ACC_KEY, JSON.stringify(a)); }catch(e){} }
+
+/* hash simples só para não guardar senha em texto puro */
+function hash(s){
+  var h = 5381, i;
+  for(i = 0; i < s.length; i++){ h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; }
+  return "h" + h.toString(36);
+}
+
+var user = loadUser();
+var ovl = $("#ovl");
+
+function refreshAuth(){
+  var btn = $("#authBtn"), chip = $("#userChip");
+  if(user){
+    btn.textContent = "Minha conta";
+    btn.classList.remove("primary");
+    btn.classList.add("ghost");
+    chip.hidden = false;
+    chip.textContent = "👤 " + user.nome.split(" ")[0];
+    $("#uName").textContent = user.nome.split(" ")[0];
+    $("#uMail").textContent = user.email;
+    $("#authView").classList.add("hidden");
+    $("#loggedView").classList.remove("hidden");
+  } else {
+    btn.textContent = "Entrar";
+    btn.classList.add("primary");
+    btn.classList.remove("ghost");
+    chip.hidden = true;
+    $("#authView").classList.remove("hidden");
+    $("#loggedView").classList.add("hidden");
+  }
+}
+
+function openOvl(){ refreshAuth(); ovl.classList.add("on"); document.body.style.overflow = "hidden"; }
+function closeOvl(){ ovl.classList.remove("on"); document.body.style.overflow = ""; }
+
+function openSignup(){
+  $("#signForm").classList.remove("hidden");
+  $("#loginForm").classList.add("hidden");
+  $("#authNote").textContent = "Crie sua conta para liberar as perguntas — leva menos de um minuto.";
+  openOvl();
+  setTimeout(function(){ var f = $("#suName"); if(f) f.focus(); }, 60);
+}
+function openLogin(){
+  $("#loginForm").classList.remove("hidden");
+  $("#signForm").classList.add("hidden");
+  $("#authNote").textContent = "";
+  openOvl();
+  setTimeout(function(){ var f = $("#liEmail"); if(f) f.focus(); }, 60);
+}
+
+$("#authBtn").addEventListener("click", openOvl);
+$("#closeOvl").addEventListener("click", closeOvl);
+ovl.addEventListener("click", function(e){ if(e.target === ovl) closeOvl(); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeOvl(); });
+
+/* Google: usa o login real quando o navegador oferece, senão cria a sessão local */
+$("#googleBtn").addEventListener("click", function(){
+  function fallback(){
+    var nome = window.prompt("Seu nome (como aparece na conta Google):");
+    if(!nome || !nome.trim()) return;
+    var mail = window.prompt("Seu e-mail do Google:");
+    if(!mail || mail.indexOf("@") < 0){ return; }
+    user = { nome: nome.trim(), email: mail.trim(), via: "google" };
+    saveUser(user); refreshAuth(); closeOvl();
+    if(currentView !== "estudos") go("estudos");
+  }
+  if(window.google && window.google.accounts && window.google.accounts.id && window.google.accounts.id.prompt){
+    try{ window.google.accounts.id.prompt(); fallback(); return; }catch(e){}
+  }
+  fallback();
+});
+
+$("#liBtn").addEventListener("click", function(){
+  var mail = $("#liEmail").value.trim().toLowerCase();
+  var pass = $("#liPass").value;
+  var msg = $("#liMsg");
+  msg.className = "msg err"; msg.textContent = "";
+  if(mail.indexOf("@") < 0){ msg.textContent = "Digite um e-mail válido."; return; }
+  if(pass.length < 6){ msg.textContent = "A senha precisa ter ao menos 6 caracteres."; return; }
+  var acc = accounts();
+  if(!acc[mail]){ msg.textContent = "Não encontramos essa conta. Crie uma conta nova."; return; }
+  if(acc[mail].p !== hash(pass)){ msg.textContent = "Senha incorreta. Tente de novo."; return; }
+  user = { nome: acc[mail].n, email: mail, via: "manual" };
+  saveUser(user); refreshAuth();
+  msg.className = "msg ok"; msg.textContent = "Bem-vindo de volta!";
+  go("estudos");
+});
+
+$("#suBtn").addEventListener("click", function(){
+  var nome = $("#suName").value.trim();
+  var mail = $("#suEmail").value.trim().toLowerCase();
+  var pass = $("#suPass").value;
+  var msg = $("#suMsg");
+  msg.className = "msg err"; msg.textContent = "";
+  if(nome.length < 2){ msg.textContent = "Digite seu nome."; return; }
+  if(mail.indexOf("@") < 0){ msg.textContent = "Digite um e-mail válido."; return; }
+  if(pass.length < 6){ msg.textContent = "A senha precisa ter ao menos 6 caracteres."; return; }
+  var acc = accounts();
+  if(acc[mail]){ msg.textContent = "Já existe conta com esse e-mail. Faça login."; return; }
+  acc[mail] = { n: nome, p: hash(pass) };
+  saveAccounts(acc);
+  user = { nome: nome, email: mail, via: "manual" };
+  saveUser(user); refreshAuth();
+  msg.className = "msg ok"; msg.textContent = "Conta criada!";
+  go("estudos");
+});
+
+$("#toSignup").addEventListener("click", function(){
+  $("#loginForm").classList.add("hidden"); $("#signForm").classList.remove("hidden");
+  $("#authNote").textContent = "Vamos criar sua conta em 3 campos.";
+});
+$("#toLogin").addEventListener("click", function(){
+  $("#signForm").classList.add("hidden"); $("#loginForm").classList.remove("hidden");
+  $("#authNote").textContent = "";
+});
+$("#logoutBtn").addEventListener("click", function(){
+  clearUser(); user = null; refreshAuth();
+  $("#toLogin").click();
+});
+
+/* ---------- 5. ESTUDOS ---------- */
+
+var sel = "mat";
+var grid = $("#subjectGrid");
+
+/* ---------- limite grátis: 5 perguntas sem conta ---------- */
+
+var LIMITE = 5;
+var USE_KEY = "nota10.usos";
+
+function usos(){
+  try{ return parseInt(localStorage.getItem(USE_KEY) || "0", 10) || 0; }catch(e){ return 0; }
+}
+function gravaUsos(n){ try{ localStorage.setItem(USE_KEY, String(n)); }catch(e){} }
+function restantes(){ return Math.max(0, LIMITE - usos()); }
+function bloqueado(){ return !user && restantes() <= 0; }
+
+function refreshFree(){
+  var c = $("#counter"), bar = $("#freeBar"), fill = $("#freeBarFill");
+  if(user){
+    c.className = "counter"; c.textContent = "✓ " + user.nome.split(" ")[0] + " · perguntas liberadas";
+    bar.classList.add("hidden");
+    $("#blockBox").classList.add("hidden");
+    var b0 = $("#solveBtn");
+    b0.disabled = false;
+    $("#solveLabel").textContent = "Resolver";
+    return;
+  }
+  bar.classList.remove("hidden");
+  var n = restantes(), pct = (usos() / LIMITE) * 100;
+  fill.style.width = Math.min(100, pct) + "%";
+  bar.classList.toggle("out", n <= 0);
+  if(n > 0){
+    c.className = "counter" + (n <= 2 ? " low" : "");
+    c.innerHTML = "Grátis: <b>" + n + "</b> de " + LIMITE + " perguntas";
+  } else {
+    c.className = "counter out";
+    c.innerHTML = "<b>0</b> de " + LIMITE + " perguntas";
+  }
+}
+
+function renderBlock(){
+  var box = $("#blockBox");
+  if(!bloqueado()){ box.classList.add("hidden"); return; }
+  box.classList.remove("hidden");
+  box.innerHTML =
+    '<span class="lockbadge">🔒 LIMITE ATINGIDO</span>' +
+    '<h4>Você usou suas ' + LIMITE + ' perguntas grátis</h4>' +
+    '<p>Sem conta dá pra testar o Nota10 com até ' + LIMITE + ' perguntas. Pra continuar recebendo respostas — e manter seu progresso salvo — crie uma conta. É rápido e continua de graça.</p>' +
+    '<div class="row">' +
+      '<button class="btn primary" id="blkSignup">Criar conta grátis</button>' +
+      '<button class="btn" id="blkGoogle">Continuar com Google</button>' +
+      '<button class="btn ghost" id="blkLogin">Já tenho conta</button>' +
+    '</div>' +
+    '<p class="hint" style="margin-top:12px">Criar conta leva menos de um minuto: nome, e-mail e senha.</p>';
+  var s = $("#blkSignup"), g = $("#blkGoogle"), l = $("#blkLogin");
+  if(s) s.addEventListener("click", function(){ openSignup(); });
+  if(g) g.addEventListener("click", function(){ $("#googleBtn").click(); });
+  if(l) l.addEventListener("click", function(){ openLogin(); });
+}
+
+function lockSubmit(){
+  var btn = $("#solveBtn");
+  btn.disabled = true;
+  $("#solveLabel").textContent = "🔒 Crie uma conta";
+  $("#answerBox").classList.add("hidden");
+  renderBlock();
+  $("#blockBox").scrollIntoView({ behavior:"smooth", block:"center" });
+}
+
+SUBJECTS.forEach(function(s){
+  var b = document.createElement("button");
+  b.className = "subject" + (s.id === sel ? " sel" : "");
+  b.type = "button";
+  b.setAttribute("data-sid", s.id);
+  b.innerHTML = '<span style="font-size:19px">' + s.icone + '</span><span>' + s.nome + '</span><small>' + s.desc + '</small>';
+  b.addEventListener("click", function(){
+    sel = s.id;
+    $$(".subject").forEach(function(x){ x.classList.remove("sel"); });
+    b.classList.add("sel");
+    renderTips();
+  });
+  grid.appendChild(b);
+});
+
+function renderTips(){
+  var box = $("#tips");
+  box.innerHTML = "";
+  (TIPS[sel] || []).forEach(function(t){
+    var d = document.createElement("div");
+    d.className = "card";
+    var s = SUBJECTS.filter(function(x){ return x.id === sel; })[0];
+    d.innerHTML = '<h3>' + s.icone + ' ' + s.nome + '</h3><p>' + t + '</p>';
+    box.appendChild(d);
+  });
+}
+
+/* Resolução passo a passo */
+
+function nz(v){ return String(v).replace(",", "."); }
+
+function stepByStep(texto){
+  var t = texto.toLowerCase();
+
+  // Porcentagem: "25% de 240"
+  var mPct = t.match(/(\d+(?:[.,]\d+)?)\s*%\s*de\s*(\d+(?:[.,]\d+)?)/);
+  if(mPct){
+    var p = parseFloat(nz(mPct[1])), tot = parseFloat(nz(mPct[2]));
+    var r = (p / 100) * tot;
+    return {
+      passos:[
+        "Porcentagem quer dizer “por cem”. Então " + p + "% = " + p + "/100.",
+        "Basta multiplicar esse valor pelo total: (" + p + "/100) × " + tot + ".",
+        "Fazendo a conta: " + p + " × " + tot + " = " + (p * tot) + " e depois dividimos por 100."
+      ],
+      resultado: fmt(r)
+    };
+  }
+
+  // Área de triângulo, com base e altura
+  var mB = t.match(/base\s*(?:de\s*)?(\d+(?:[.,]\d+)?)/);
+  var mH = t.match(/altura\s*(?:de\s*)?(\d+(?:[.,]\d+)?)/);
+  if(mB && mH && /(área|area|tri)/.test(t)){
+    var b = parseFloat(nz(mB[1])), h = parseFloat(nz(mH[1]));
+    return {
+      passos:[
+        "A área do triângulo é metade da base vezes a altura: A = (b × h) / 2.",
+        "Substituindo os dados: A = (" + b + " × " + h + ") / 2.",
+        "Primeiro a multiplicação: " + b + " × " + h + " = " + (b * h) + ".",
+        "Agora dividimos por 2: " + (b * h) + " ÷ 2."
+      ],
+      resultado: fmt(b * h / 2)
+    };
+  }
+
+  // Equação do 1º grau: ax + b = c
+  var mEq = t.replace(/\s/g,"").match(/(-?\d*)x([+-]\d+(?:[.,]\d+)?)=(-?\d+(?:[.,]\d+)?)/);
+  if(mEq && mEq[2] !== undefined){
+    var a = mEq[1] === "" || mEq[1] === "+" ? 1 : (mEq[1] === "-" ? -1 : parseFloat(nz(mEq[1])));
+    var bb = parseFloat(nz(mEq[2])), cc = parseFloat(nz(mEq[3]));
+    var x = (cc - bb) / a;
+    return {
+      passos:[
+        "O objetivo é deixar o x sozinho de um lado da igualdade.",
+        "Passamos o " + bb + " para o outro lado trocando o sinal: " + a + "x = " + cc + " " + (bb >= 0 ? "− " + bb : "+ " + Math.abs(bb)) + ".",
+        "Resolvendo o lado direito: " + a + "x = " + (cc - bb) + ".",
+        "Dividindo os dois lados por " + a + ": x = " + (cc - bb) + " ÷ " + a + "."
+      ],
+      resultado: "x = " + fmt(x)
+    };
+  }
+
+  // Velocidade média
+  var mKm = t.match(/(\d+(?:[.,]\d+)?)\s*km/);
+  var mHr = t.match(/(\d+(?:[.,]\d+)?)\s*(?:h|horas?)/);
+  if(mKm && mHr && /(velocidade|média|media)/.test(t)){
+    var d = parseFloat(nz(mKm[1])), tm = parseFloat(nz(mHr[1]));
+    return {
+      passos:[
+        "Velocidade média é a distância percorrida dividida pelo tempo gasto: V = d / t.",
+        "Os dados do problema: d = " + d + " km e t = " + tm + " h.",
+        "Substituindo: V = " + d + " ÷ " + tm + "."
+      ],
+      resultado: fmt(d / tm) + " km/h"
+    };
+  }
+
+  // Operação solta
+  var mOp = t.replace(/[^\d+\-*/x×÷.,\s]/g, " ").match(/(\d+(?:[.,]\d+)?)\s*([+\-*/x×÷])\s*(\d+(?:[.,]\d+)?)/);
+  if(mOp){
+    var n1 = parseFloat(nz(mOp[1])), n2 = parseFloat(nz(mOp[3]));
+    var op = mOp[2];
+    var res = op === "+" ? n1 + n2 : op === "-" ? n1 - n2 : (op === "x" || op === "×" || op === "*") ? n1 * n2 : n1 / n2;
+    return {
+      passos:[
+        "Identifique a operação pedida: " + n1 + " " + op + " " + n2 + ".",
+        "Resolva respeitando a ordem: primeiro multiplicações e divisões, depois somas e subtrações.",
+        "Conta: " + n1 + " " + op + " " + n2 + "."
+      ],
+      resultado: fmt(res)
+    };
+  }
+
+  // Explicação por matéria
+  return { passos:null, resultado:null };
+}
+
+function fmt(v){
+  if(!isFinite(v)) return "—";
+  var r = Math.round(v * 1000) / 1000;
+  return String(r).replace(".", ",");
+}
+
+function explainText(subj, pergunta){
+  var nome = subj.nome;
+  var base = {
+    mat:"Em " + nome + ", o segredo é identificar o que a questão pede antes de começar a conta. Anote os dados, escreva a fórmula e só depois substitua os números.",
+    por:"Em " + nome + ", leia o enunciado com calma e sublinhe o que está sendo pedido. Depois responda direto, sem rodeios, usando frases curtas.",
+    fis:"Em " + nome + ", comece listando os dados com as unidades (m, s, kg, N). Escolha a fórmula que relaciona esses dados e só então calcule.",
+    qui:"Em " + nome + ", verifique primeiro se a equação está balanceada e identifique os elementos envolvidos. Isso define o tipo de reação e o resultado.",
+    bio:"Em " + nome + ", organize a resposta por tópicos. Compare as estruturas entre si (por exemplo, animal x vegetal) e cite a função de cada uma.",
+    his:"Em " + nome + ", situe o acontecimento no tempo e no contexto social. Uma frase de causa e outra de consequência já estruturam a resposta.",
+    geo:"Em " + nome + ", localize o fenômeno no espaço: país, região, clima. Depois relacione com as causas humanas e naturais.",
+    ing:"Em " + nome + ", observe o sujeito da frase e o tempo verbal. Depois aplique a regra do verbo correspondente e monte a frase completa.",
+    edf:"Em " + nome + ", descreva a modalidade, o objetivo do jogo e as regras principais. Relacione sempre com saúde e prática correta.",
+    art:"Em " + nome + ", observe a obra ou o movimento, identifique o período e suas características. Depois explique o que ele representou na época."
+  }[subj.id];
+  return base;
+}
+
+function solve(){
+  var pergunta = $("#q").value.trim();
+  var box = $("#answerBox");
+
+  if(bloqueado()){ lockSubmit(); return; }
+
+  if(!pergunta){
+    box.classList.remove("hidden");
+    box.innerHTML = '<h4>Falta a pergunta</h4><p class="disc">Escreva a questão acima (ou use a foto) para o Nota10 responder.</p>';
+    return;
+  }
+  var btn = $("#solveBtn"), lbl = $("#solveLabel");
+  btn.disabled = true;
+  lbl.innerHTML = '<span class="spin"></span> Resolvendo';
+  box.classList.add("hidden");
+
+  setTimeout(function(){
+    var pro = proAtivo();
+    if(!user && !pro){ gravaUsos(usos() + 1); }
+    if(pro){
+      var hh = dbGet(HIST_KEY, []);
+      hh.unshift({ q:pergunta, dia:hoje() });
+      dbSet(HIST_KEY, hh.slice(0, 12));
+      naFeito();
+    }
+    var subj = SUBJECTS.filter(function(x){ return x.id === sel; })[0];
+    var r = stepByStep(pergunta);
+    var html = '<h4>' + subj.icone + ' ' + subj.nome + '</h4>';
+
+    if(r.passos){
+      html += '<p><strong>' + esc(pergunta) + '</strong></p><ol>';
+      r.passos.forEach(function(p){ html += '<li>' + esc(p) + '</li>'; });
+      html += '</ol><div class="res">Resultado: ' + esc(r.resultado) + '</div>';
+      var resumo = "Resultado: " + r.resultado;
+    } else {
+      html += '<p><strong>' + esc(pergunta) + '</strong></p>';
+      html += '<p>' + esc(explainText(subj, pergunta)) + '</p>';
+      html += '<ol>'
+           +  '<li>Reescreva a pergunta com suas palavras — isso já organiza o raciocínio.</li>'
+           +  '<li>Separe o que é dado e o que é pedido no enunciado.</li>'
+           +  '<li>Resolva por partes e confira cada etapa antes de seguir.</li>'
+           +  '</ol>';
+      html += '<div class="res">Dica: mostre essa resolução ao professor ou compare com o caderno.</div>';
+      var resumo = "Resolução enviada para o caderno";
+    }
+    html += '<div class="row" style="margin-top:12px" id="ansActions"></div>';
+    html += '<p class="disc">Resposta gerada para estudo. Confira sempre com o material da aula.</p>';
+    box.innerHTML = html;
+    box.classList.remove("hidden");
+
+    (function(resumo){
+      var ac = $("#ansActions");
+      if(!ac){ return; }
+      ac.innerHTML = proAtivo()
+        ? '<button class="btn primary" id="ansSave">Salvar no caderno</button><button class="btn" id="ansCopy">Copiar resposta</button>'
+        : '<button class="btn" id="ansSeePro">🔒 Salvar e copiar são do Pro</button>';
+      var sv = $("#ansSave"), cp = $("#ansCopy"), sp = $("#ansSeePro");
+      if(sv) sv.addEventListener("click", function(){
+        salvarNoCaderno(pergunta, resumo || "Resposta do Nota10");
+        window.alert("Salvo no seu caderno! Veja na aba Pro → Meu caderno.");
+      });
+      if(cp) cp.addEventListener("click", function(){
+        copyText(pergunta + " - " + (resumo || ""));
+      });
+      if(sp) sp.addEventListener("click", function(){
+        go("pro");
+      });
+    })(resumo);
+
+    btn.disabled = false;
+    lbl.textContent = "Resolver";
+    refreshFree();
+    if(bloqueado()){ renderBlock(); }
+  }, 380);
+}
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c];
+  });
+}
+
+$("#solveBtn").addEventListener("click", solve);
+$("#clearBtn").addEventListener("click", function(){
+  $("#q").value = "";
+  $("#answerBox").classList.add("hidden");
+  $("#q").focus();
+});
+$("#q").addEventListener("keydown", function(e){
+  if(e.key === "Enter" && (e.ctrlKey || e.metaKey)) solve();
+});
+
+/* ---------- 6. CÂMERA e leitura da foto ---------- */
+
+var stream = null, video = $("#video"), camMsg = $("#camMsg");
+
+function camSay(txt, cls){
+  camMsg.className = "msg " + (cls || "");
+  camMsg.textContent = txt || "";
+}
+
+function startCam(){
+  camSay("");
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    camSay("Este navegador não dá acesso à câmera. Use o botão de enviar uma foto do aparelho.", "err");
+    return;
+  }
+  camSay("Pedindo sua permissão para usar a câmera…");
+  navigator.mediaDevices.getUserMedia({ video:{ facingMode:{ ideal:"environment" } }, audio:false })
+    .then(function(s){
+      stream = s;
+      video.srcObject = s;
+      video.classList.remove("hidden");
+      video.play();
+      $("#camShot").classList.remove("hidden");
+      $("#camOff").classList.remove("hidden");
+      $("#camOn").classList.add("hidden");
+      camSay("Câmera ligada. Enquadre a questão e toque em Capturar.", "ok");
+    })
+    .catch(function(err){
+      var nome = err && err.name ? err.name : "";
+      if(nome === "NotAllowedError"){
+        camSay("Você não autorizou a câmera. Se mudar de ideia, é só tocar em Ligar câmera de novo.", "err");
+      } else if(nome === "NotFoundError"){
+        camSay("Nenhuma câmera encontrada neste aparelho. Envie uma foto do aparelho.", "err");
+      } else {
+        camSay("Não foi possível abrir a câmera. Use o envio de foto do aparelho.", "err");
+      }
+    });
+}
+
+function stopCam(){
+  if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
+  video.classList.add("hidden");
+  $("#camShot").classList.add("hidden");
+  $("#camOff").classList.add("hidden");
+  $("#camOn").classList.remove("hidden");
+}
+
+$("#camOn").addEventListener("click", startCam);
+$("#camOff").addEventListener("click", function(){ stopCam(); camSay("Câmera desligada."); });
+
+$("#camShot").addEventListener("click", function(){
+  if(!stream) return;
+  var c = document.createElement("canvas");
+  c.width = video.videoWidth || 640;
+  c.height = video.videoHeight || 480;
+  c.getContext("2d").drawImage(video, 0, 0, c.width, c.height);
+  var url = c.toDataURL("image/jpeg", .8);
+  stopCam();
+  showShot(url);
+});
+
+$("#fileBtn").addEventListener("click", function(){ $("#fileIn").click(); });
+
+$("#fileIn").addEventListener("change", function(e){
+  var f = e.target.files && e.target.files[0];
+  if(!f) return;
+  var fr = new FileReader();
+  fr.onload = function(){ showShot(fr.result); };
+  fr.readAsDataURL(f);
+});
+
+var lastShot = "";
+
+function showShot(url){
+  lastShot = url;
+  $("#preview").src = url;
+  $("#camIdle").classList.add("hidden");
+  $("#camResult").classList.remove("hidden");
+  camSay("Foto pronta. Toque em “Usar no Estudos” para levar a questão.", "ok");
+  readText(url);
+}
+
+/* Leitura do texto da foto (quando o navegador tem o recurso) */
+function readText(url){
+  var OCR = window.TextDetector || window.tesseract;
+  if(!OCR){
+    camSay("Foto capturada. Neste navegador a leitura automática não está disponível — a questão pode ser digitada.", "");
+    return;
+  }
+  camSay("Lendo o texto da foto…");
+  try{
+    if(window.TextDetector){
+      var det = new window.TextDetector();
+      det.detect(url).then(function(res){
+        var txt = (res || []).map(function(r){ return r.rawText || ""; }).join(" ").trim();
+        if(txt){
+          $("#q").value = txt;
+          camSay("Texto lido! Já colocamos no campo de Estudos.", "ok");
+        } else {
+          camSay("Não consegui ler texto na foto — tente enquadrar mais perto.", "err");
+        }
+      }).catch(function(){ camSay("A leitura automática falhou. Você pode digitar a questão.", ""); });
+    }
+  }catch(e){
+    camSay("A leitura automática falhou. Você pode digitar a questão.", "");
+  }
+}
+
+$("#toStudies").addEventListener("click", function(){
+  if(!$("#q").value.trim()) $("#q").value = "";
+  go("estudos");
+  $("#q").focus();
+});
+$("#retryCam").addEventListener("click", function(){
+  $("#camResult").classList.add("hidden");
+  $("#camIdle").classList.remove("hidden");
+  camSay("");
+});
+
+/* ---------- 7. CATEGORIAS ---------- */
+
+var catBox = $("#catList");
+CATEGORIES.forEach(function(c, i){
+  var d = document.createElement("details");
+  d.className = "cat";
+  if(i === 0) d.open = true;
+  var html = '<summary>' + c.nome + '</summary><div class="body">';
+  c.assuntos.forEach(function(a){
+    html += '<div class="topic"><b>' + a[0] + '</b><span>' + a[1] + '</span></div>';
+  });
+  html += '</div>';
+  d.innerHTML = html;
+  catBox.appendChild(d);
+});
+
+/* ---------- 8. EXERCÍCIOS ---------- */
+
+var exBox = $("#exList");
+EXERCISES.forEach(function(ex){
+  var s = SUBJECTS.filter(function(x){ return x.id === ex.m; })[0];
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "card";
+  b.style.width = "100%";
+  b.style.textAlign = "left";
+  b.style.marginBottom = "10px";
+  b.innerHTML = '<h3>' + s.icone + ' ' + s.nome + '</h3><p style="color:#d6d6db;font-size:14.5px">' + esc(ex.q) + '</p><p style="margin-top:6px">' + ex.d + '</p>';
+  b.addEventListener("click", function(){
+    sel = ex.m;
+    $$(".subject").forEach(function(x){ x.classList.toggle("sel", x.getAttribute("data-sid") === sel); });
+    renderTips();
+    $("#q").value = ex.q;
+    go("estudos");
+    solve();
+  });
+  exBox.appendChild(b);
+});
+
+/* ---------- 9. PRO ---------- */
+
+var PRO_KEY = "nota10.pro";
+function proAtivo(){
+  try{
+    var v = localStorage.getItem(PRO_KEY);
+    return v === "1" || v === "mensal" || v === "anual";
+  }catch(e){ return false; }
+}
+function proPlano(){
+  try{ return localStorage.getItem(PRO_KEY) || "0"; }catch(e){ return "0"; }
+}
+function setPro(v){
+  try{ localStorage.setItem(PRO_KEY, v); }catch(e){}
+  refreshPro();
+}
+
+function refreshPro(){
+  var on = proAtivo();
+  document.body.classList.toggle("user-pro", on);
+  var sw = $("#proSwitch"), lbl = $("#proSwitchLabel");
+  sw.classList.toggle("on", on);
+  lbl.textContent = on ? ("Pro ativado" + (proPlano() === "anual" ? " · plano anual" : proPlano() === "mensal" ? " · plano mensal" : " · demonstração")) : "Pro desativado";
+  $("#proHeroTitle").textContent = on ? "Pro ativado neste aparelho" : "Você está no plano grátis";
+  $("#proHeroText").innerHTML = on
+    ? 'Os métodos avançados de estudo, o caderno, os atalhos e as perguntas sem limite estão liberados. Você pode desligar quando quiser para ver como fica na versão grátis.'
+    : 'O Pro libera os métodos avançados de estudo, o caderno de questões, os atalhos de uso e as perguntas sem limite. Preço de lançamento: <strong>R$ 14,90/mês</strong> ou <strong>R$ 119,00/ano</strong>.';
+  $("#proPriceRow").classList.toggle("hidden", on);
+
+  // bloqueio das abas Pro para quem está no grátis
+  $$("#proTabs .tab").forEach(function(t){
+    var k = t.getAttribute("data-tab");
+    var livre = (k === "metodos" || k === "facil");
+    t.classList.toggle("locked", !on && !livre);
+    t.textContent = (on || livre) ? t.getAttribute("data-label") : t.getAttribute("data-label") + " 🔒";
+  });
+
+  refreshFree();
+  refreshStats();
+}
+
+$$("#proTabs .tab").forEach(function(t){
+  t.setAttribute("data-label", t.textContent);
+  t.addEventListener("click", function(){
+    var k = t.getAttribute("data-tab");
+    var livre = (k === "metodos" || k === "facil");
+    if(!proAtivo() && !livre){
+      showGate(k);
+      return;
+    }
+    $$("#proTabs .tab").forEach(function(x){ x.classList.remove("on"); });
+    t.classList.add("on");
+    $$(".tabpane").forEach(function(p){ p.classList.remove("on"); });
+    var pane = $("#tp-" + k);
+    if(pane) pane.classList.add("on");
+  });
+});
+
+function showGate(k){
+  var nomes = { pomodoro:"O cronômetro Pomodoro", revisao:"A revisão espaçada", flash:"Os flashcards", simulado:"O modo simulado", caderno:"O caderno de questões" };
+  var box = $("#blockBox");
+  box.classList.remove("hidden");
+  box.innerHTML =
+    '<span class="lockbadge">🔒 RECURSO PRO</span>' +
+    '<h4>' + (nomes[k] || "Este recurso") + ' faz parte do Nota10 Pro</h4>' +
+    '<p>O Pro libera os métodos avançados de estudo — cronômetro de foco, revisão espaçada, flashcards, simulados — além do caderno de questões, dos atalhos de uso e das perguntas sem limite. R$ 14,90/mês ou R$ 119,00/ano.</p>' +
+    '<div class="row">' +
+      '<button class="btn primary" id="gateSub">Ver o Pro</button>' +
+      '<button class="btn" id="gateTry">Ativar em demonstração</button>' +
+    '</div>' +
+    '<p class="hint" style="margin-top:12px">A demonstração libera tudo neste aparelho, sem cobrança — e você pode desligar depois.</p>';
+  go("estudos");
+  box.scrollIntoView({ behavior:"smooth", block:"center" });
+  var s = $("#gateSub"), t = $("#gateTry");
+  if(s) s.addEventListener("click", function(){ go("pro"); $("#blockBox").classList.add("hidden"); });
+  if(t) t.addEventListener("click", function(){ setPro("demo"); box.classList.add("hidden"); go("pro"); });
+}
+
+$("#proSwitch").addEventListener("click", function(){
+  setPro(proAtivo() ? "0" : "demo");
+  var msg = proAtivo() ? "Pro ativado em modo demonstração." : "Pro desativado. O app voltou ao plano grátis.";
+  window.alert(msg);
+});
+function assinar(plano){
+  setPro(plano);
+  window.alert("Pro ativado no plano " + plano + " (demonstração). A cobrança real entra quando o pagamento for conectado - seu acesso já está liberado neste aparelho.");
+  go("pro");
+}
+$("#subMonth").addEventListener("click", function(){ assinar("mensal"); });
+$("#subYear").addEventListener("click", function(){ assinar("anual"); });
+$("#proSubBtn").addEventListener("click", function(){ go("pro"); });
+
+/* ---------- Pomodoro ---------- */
+
+var pomTotal = 25 * 60, pomLeft = 25 * 60, pomTimer = null, pomMin = 25;
+
+function pomShow(){
+  var m = Math.floor(pomLeft / 60), s = pomLeft % 60;
+  $("#pomTime").textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+}
+$$("[data-pom]").forEach(function(b){
+  b.addEventListener("click", function(){
+    $$("[data-pom]").forEach(function(x){ x.classList.remove("on"); });
+    b.classList.add("on");
+    pomMin = parseInt(b.getAttribute("data-pom"), 10);
+    pomTotal = pomMin * 60; pomLeft = pomTotal;
+    clearInterval(pomTimer); pomTimer = null;
+    $("#pomTime").classList.remove("run");
+    pomShow();
+  });
+});
+$("#pomStart").addEventListener("click", function(){
+  if(pomTimer) return;
+  $("#pomTime").classList.add("run");
+  pomTimer = setInterval(function(){
+    pomLeft--;
+    if(pomLeft <= 0){
+      clearInterval(pomTimer); pomTimer = null; pomLeft = 0; pomShow();
+      $("#pomTime").classList.remove("run");
+      pomContar();
+      window.alert("Bloco de " + pomMin + " minutos concluído! Faça a pausa e volte.");
+      return;
+    }
+    pomShow();
+  }, 1000);
+});
+$("#pomPause").addEventListener("click", function(){
+  clearInterval(pomTimer); pomTimer = null;
+  $("#pomTime").classList.remove("run");
+});
+$("#pomReset").addEventListener("click", function(){
+  clearInterval(pomTimer); pomTimer = null;
+  pomLeft = pomTotal; pomShow(); $("#pomTime").classList.remove("run");
+});
+$("#pomDone").addEventListener("click", function(){
+  clearInterval(pomTimer); pomTimer = null;
+  $("#pomTime").classList.remove("run");
+  pomContar();
+});
+pomShow();
+
+/* ---------- dados de estudo guardados ---------- */
+
+function dbGet(k, def){
+  try{ var r = localStorage.getItem(k); return r ? JSON.parse(r) : def; }catch(e){ return def; }
+}
+function dbSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+
+var NB_KEY = "nota10.caderno", REV_KEY = "nota10.revisao", HIST_KEY = "nota10.hist", STAT_KEY = "nota10.stats";
+
+function hoje(){
+  var d = new Date();
+  return d.toISOString().slice(0, 10);
+}
+function stats(){
+  var s = dbGet(STAT_KEY, null);
+  if(!s) s = { dia:hoje(), pom:0, sequencia:0, ultimo:"" };
+  if(s.dia !== hoje()){ s.dia = hoje(); s.pom = 0; }
+  return s;
+}
+function pomContar(){
+  var s = stats();
+  s.pom += 1;
+  if(s.ultimo !== hoje()){
+    var ontem = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    s.sequencia = (s.ultimo === ontem) ? (s.sequencia + 1) : 1;
+    s.ultimo = hoje();
+  }
+  dbSet(STAT_KEY, s);
+  $("#pomCount").textContent = s.pom;
+  refreshStats();
+  window.alert("Bloco registrado! Total de hoje: " + s.pom + ".");
+}
+
+/* ---------- Revisão espaçada ---------- */
+
+var PASSOS = [1, 3, 7, 15, 30];
+function addDias(n){ return new Date(Date.now() + n * 86400000).toISOString().slice(0, 10); }
+
+function renderRev(){
+  var lista = dbGet(REV_KEY, []);
+  var box = $("#revList");
+  if(!lista.length){
+    box.innerHTML = '<p class="sub" style="margin:0 0 12px">A fila está vazia. Adicione o que você estudou e o app marca as datas.</p>';
+    $("#revDone").textContent = "0";
+    return;
+  }
+  var h = "", pend = 0;
+  lista.forEach(function(it, i){
+    var feitos = it.ok.length;
+    if(feitos < PASSOS.length) pend++;
+    h += '<div class="method" style="padding:13px;margin-bottom:9px">';
+    h += '<h4 style="font-size:15px">' + esc(it.t) + '</h4>';
+    h += '<div class="chipset">';
+    PASSOS.forEach(function(d, j){
+      var done = it.ok.indexOf(d) > -1;
+      h += '<span class="mini' + (done ? ' on' : '') + '">' + (done ? '✓ ' : '') + 'Dia ' + d + '</span>';
+    });
+    h += '</div>';
+    h += '<div class="row" style="margin-top:10px">';
+    h += '<button class="btn" data-revok="' + i + '">Marcar revisão feita</button>';
+    h += '<button class="btn ghost" data-revdel="' + i + '">Remover</button>';
+    h += '</div></div>';
+  });
+  box.innerHTML = h;
+  $("#revDone").textContent = String(lista.reduce(function(a, it){ return a + it.ok.length; }, 0));
+  $$("[data-revok]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var i = parseInt(b.getAttribute("data-revok"), 10);
+      var l = dbGet(REV_KEY, []);
+      var falta = PASSOS.filter(function(d){ return l[i].ok.indexOf(d) < 0; })[0];
+      if(falta){ l[i].ok.push(falta); dbSet(REV_KEY, l); naFeito(); }
+      renderRev(); refreshStats();
+    });
+  });
+  $$("[data-revdel]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var i = parseInt(b.getAttribute("data-revdel"), 10);
+      var l = dbGet(REV_KEY, []); l.splice(i, 1); dbSet(REV_KEY, l);
+      renderRev(); refreshStats();
+    });
+  });
+}
+function naFeito(){ var s = stats(); s.ultimo = hoje(); dbSet(STAT_KEY, s); refreshStats(); }
+
+$("#revAdd").addEventListener("click", function(){
+  var v = $("#revTopic").value.trim();
+  if(!v){ window.alert("Escreva o que você estudou."); return; }
+  var l = dbGet(REV_KEY, []);
+  l.push({ t:v, ok:[], criado:hoje() });
+  dbSet(REV_KEY, l); $("#revTopic").value = "";
+  naFeito(); renderRev(); refreshStats();
+});
+
+/* ---------- Flashcards ---------- */
+
+var flashDeck = [], flashIdx = 0, flashSub = "";
+
+function montarDeck(id){
+  flashSub = id;
+  var cards = [];
+  EXERCISES.forEach(function(ex){
+    if(ex.m === id) cards.push({ f: ex.q, b: ex.d + " · resolva no Nota10 para ver o passo a passo." });
+  });
+  CATEGORIES.forEach(function(c){
+    c.assuntos.forEach(function(a){
+      var sub = SUBJECTS.filter(function(x){ return x.id === id; })[0];
+      if(sub && c.nome.toLowerCase().indexOf(sub.nome.split(" ")[0].toLowerCase()) > -1){
+        cards.push({ f: "O que estudar em " + a[0] + "?", b: a[1] });
+      }
+    });
+  });
+  var tips = TIPS[id] || [];
+  tips.forEach(function(t, i){ cards.push({ f: SUBJECTS.filter(function(x){ return x.id === id; })[0].nome + " — dica " + (i + 1), b: t }); });
+  flashDeck = cards; flashIdx = 0; mostrarCard();
+}
+function mostrarCard(){
+  var c = flashDeck[flashIdx];
+  var box = $("#flashCard");
+  box.classList.remove("rev");
+  if(!c){
+    $("#flashFront").textContent = "Escolha uma matéria acima";
+    $("#flashBack").textContent = "";
+    $("#flashPos").textContent = "Cartão 0 de 0";
+    return;
+  }
+  $("#flashFront").textContent = c.f;
+  $("#flashBack").textContent = c.b;
+  $("#flashPos").textContent = "Cartão " + (flashIdx + 1) + " de " + flashDeck.length;
+}
+SUBJECTS.forEach(function(s){
+  var b = document.createElement("button");
+  b.className = "mini"; b.type = "button"; b.textContent = s.icone + " " + s.nome;
+  b.addEventListener("click", function(){
+    $$("#flashSubjects .mini").forEach(function(x){ x.classList.remove("on"); });
+    b.classList.add("on");
+    montarDeck(s.id);
+  });
+  $("#flashSubjects").appendChild(b);
+});
+$("#flashFlip").addEventListener("click", function(){ $("#flashCard").classList.toggle("rev"); });
+$("#flashNext").addEventListener("click", function(){
+  if(!flashDeck.length) return;
+  flashIdx = (flashIdx + 1) % flashDeck.length;
+  mostrarCard();
+});
+$("#flashShuffle").addEventListener("click", function(){
+  if(!flashDeck.length) return;
+  flashDeck.sort(function(){ return Math.random() - .5; });
+  flashIdx = 0; mostrarCard();
+});
+
+/* ---------- Simulado ---------- */
+
+var simSel = [], simAtual = [], simI = 0, simT = null, simLeft = 0, simResp = [];
+
+SUBJECTS.forEach(function(s){
+  var b = document.createElement("button");
+  b.className = "mini"; b.type = "button"; b.textContent = s.icone + " " + s.nome;
+  b.setAttribute("data-ssid", s.id);
+  b.addEventListener("click", function(){
+    if(b.classList.contains("on")){ b.classList.remove("on"); return; }
+    b.classList.add("on");
+    montarSim();
+  });
+  $("#simSubjects").appendChild(b);
+});
+function montarSim(){
+  simSel = [];
+  $$("#simSubjects .mini.on").forEach(function(x){ simSel.push(x.getAttribute("data-ssid")); });
+  var qs = [];
+  EXERCISES.forEach(function(ex){ if(simSel.indexOf(ex.m) > -1) qs.push(ex.q); });
+  var extra = dbGet("nota10.simExtra", []);
+  var minutos = Math.max(5, Math.round((qs.length + extra.length) * 2));
+  $("#simSetupMsg").innerHTML = "Selecionadas: <b>" + (qs.length + extra.length) + "</b> questões. Tempo sugerido: " + minutos + " minutos.";
+  return qs.concat(extra);
+}
+$("#simAdd").addEventListener("click", function(){
+  var v = $("#simCustom").value.trim();
+  if(!v){ window.alert("Escreva a questão que quer incluir na prova."); return; }
+  var ex = dbGet("nota10.simExtra", []);
+  ex.push(v); dbSet("nota10.simExtra", ex);
+  $("#simCustom").value = "";
+  montarSim();
+});
+$("#simStart").addEventListener("click", function(){
+  var qs = montarSim();
+  if(!qs.length){ window.alert("Escolha pelo menos uma matéria ou adicione uma questão."); return; }
+  simAtual = qs.slice(0, 12); simI = 0; simResp = [];
+  simLeft = Math.max(3, Math.min(30, simAtual.length * 2)) * 60;
+  $("#simSetup").classList.add("hidden");
+  $("#simResult").classList.add("hidden");
+  $("#simRun").classList.remove("hidden");
+  mostrarSim();
+  clearInterval(simT);
+  simT = setInterval(function(){
+    simLeft--;
+    var m = Math.floor(simLeft / 60), s = simLeft % 60;
+    $("#simClock").textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    if(simLeft <= 0){ clearInterval(simT); simT = null; corrigirSim(true); }
+  }, 1000);
+});
+function mostrarSim(){
+  if(simI >= simAtual.length){ corrigirSim(false); return; }
+  $("#simProgress").textContent = "Questão " + (simI + 1) + " de " + simAtual.length;
+  $("#simQuestion").textContent = simAtual[simI];
+  $("#simAns").value = "";
+  $("#simFeedback").textContent = "";
+}
+$("#simNext").addEventListener("click", function(){
+  simResp[simI] = $("#simAns").value;
+  var r = stepByStep(simAtual[simI]);
+  $("#simFeedback").textContent = r.resultado ? ("Confira sua resposta. Resultado esperado: " + r.resultado) : "Anote sua resposta e confira depois com o Nota10.";
+  simI++;
+  setTimeout(mostrarSim, 900);
+});
+$("#simFinish").addEventListener("click", function(){ corrigirSim(false); });
+
+function corrigirSim(tempo){
+  clearInterval(simT); simT = null;
+  $("#simRun").classList.add("hidden");
+  $("#simResult").classList.remove("hidden");
+  var acertos = 0;
+  var h = '<h4>Resultado do simulado</h4><p class="sub">' + (tempo ? "O tempo acabou. " : "") + 'Duração sugerida cumprida: revise as questões abaixo.</p><ol>';
+  simAtual.forEach(function(q, i){
+    var r = stepByStep(q);
+    var resp = (simResp[i] || "").trim();
+    var bateu = false;
+    if(r.resultado && resp){
+      bateu = resp.replace(/[^\d,.-]/g, "").indexOf(r.resultado.replace(/[^\d,.-]/g, "")) > -1 && r.resultado.replace(/[^\d,.-]/g, "") !== "";
+    }
+    if(bateu) acertos++;
+    h += '<li><b>' + esc(q) + '</b><br><span class="tiny">Sua resposta: ' + (resp ? esc(resp) : "em branco") + '</span>';
+    h += '<br><span class="tiny">Esperado: ' + (r.resultado ? esc(r.resultado) : "resposta aberta") + '</span>';
+    h += '<br><span class="tiny" style="color:' + (bateu ? "var(--ok)" : "var(--muted)") + '">' + (bateu ? "✓ Acertou" : "· Confira com a resolução") + '</span></li>';
+  });
+  h += '</ol><div class="res">Acertos nas questões de cálculo: ' + acertos + ' de ' + simAtual.length + '</div>';
+  h += '<div class="row"><button class="btn primary" id="simRestart">Fazer outro simulado</button><button class="btn" id="simToRev">Mandar matéria para a revisão</button></div>';
+  $("#simResult").innerHTML = h;
+  naFeito();
+  var a = $("#simRestart"), b = $("#simToRev");
+  if(a) a.addEventListener("click", function(){
+    $("#simResult").classList.add("hidden");
+    $("#simSetup").classList.remove("hidden");
+  });
+  if(b) b.addEventListener("click", function(){
+    var l = dbGet(REV_KEY, []);
+    l.push({ t:"Simulado — " + new Date().toLocaleDateString("pt-BR"), ok:[], criado:hoje() });
+    dbSet(REV_KEY, l); renderRev(); refreshStats();
+    window.alert("Adicionado à fila de revisão. Refaça as questões erradas em 2 dias.");
+  });
+}
+
+/* ---------- Caderno / estatísticas / histórico ---------- */
+
+function refreshStats(){
+  var nb = dbGet(NB_KEY, []), rev = dbGet(REV_KEY, []), s = stats();
+  $("#stTotal").textContent = String(nb.length);
+  $("#stRevisar").textContent = String(rev.length);
+  $("#stPom").textContent = String(s.pom || 0);
+  $("#stDays").textContent = String(s.sequencia || 0);
+  $("#nbCount").textContent = String(nb.length);
+  $("#pomCount").textContent = String(s.pom || 0);
+  renderNb();
+  renderHist();
+}
+function renderNb(){
+  var nb = dbGet(NB_KEY, []), box = $("#nbList");
+  if(!nb.length){
+    box.innerHTML = '<p class="sub" style="margin:0 0 12px">O caderno está vazio. Guarde um assunto aqui ou salve uma resposta do Estudos.</p>';
+    return;
+  }
+  var h = "";
+  nb.forEach(function(it, i){
+    h += '<div class="method" style="padding:13px;margin-bottom:9px">';
+    h += '<h4 style="font-size:15px">' + esc(it.q) + '</h4>';
+    if(it.r) h += '<p class="sub" style="margin:0 0 6px">' + esc(it.r) + '</p>';
+    h += '<div class="row" style="margin-top:6px">';
+    h += '<span class="tiny">' + esc(it.materia || "") + ' · ' + esc(it.dia || "") + '</span>';
+    h += '<span class="sp" style="flex:1"></span>';
+    h += '<button class="btn ghost" data-nbcopy="' + i + '">Copiar</button>';
+    h += '<button class="btn ghost" data-nbdel="' + i + '">Apagar</button>';
+    h += '</div></div>';
+  });
+  box.innerHTML = h;
+  $$("[data-nbcopy]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var i = parseInt(b.getAttribute("data-nbcopy"), 10);
+      var it = dbGet(NB_KEY, [])[i];
+      copyText(it.q + (it.r ? " - " + it.r : ""));
+    });
+  });
+  $$("[data-nbdel]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var i = parseInt(b.getAttribute("data-nbdel"), 10);
+      var l = dbGet(NB_KEY, []); l.splice(i, 1); dbSet(NB_KEY, l); refreshStats();
+    });
+  });
+}
+function renderHist(){
+  var h = dbGet(HIST_KEY, []), box = $("#histList");
+  if(!h.length){
+    box.innerHTML = '<p class="sub" style="margin:0">Nada por aqui ainda. Faça uma pergunta no Estudos.</p>';
+    return;
+  }
+  var out = "";
+  h.slice(0, 8).forEach(function(it){
+    out += '<button class="btn ghost" data-hist="' + esc(it.q.length > 60 ? it.q.slice(0, 60) + "…" : it.q) + '" style="display:block;width:100%;text-align:left;margin-bottom:6px">' + esc(it.q.length > 60 ? it.q.slice(0, 60) + "…" : it.q) + '</button>';
+  });
+  box.innerHTML = out;
+  $$("[data-hist]").forEach(function(b){
+    b.addEventListener("click", function(){
+      $("#q").value = b.getAttribute("data-hist");
+      $$("#proTabs .tab").forEach(function(x){ x.classList.remove("on"); });
+      var m = $$("#proTabs .tab").filter(function(x){ return x.getAttribute("data-tab") === "metodos"; })[0];
+      if(m) m.classList.add("on");
+      go("estudos");
+      solve();
+    });
+  });
+}
+function copyText(t){
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t);
+      window.alert("Copiado! Cole no seu caderno ou trabalho.");
+      return;
+    }
+  }catch(e){}
+  window.prompt("Copie o texto abaixo:", t);
+}
+function salvarNoCaderno(pergunta, resposta){
+  var s = SUBJECTS.filter(function(x){ return x.id === sel; })[0];
+  var l = dbGet(NB_KEY, []);
+  l.unshift({ q:pergunta, r:resposta || "", materia:s.nome, dia:new Date().toLocaleDateString("pt-BR") });
+  if(l.length > 60) l = l.slice(0, 60);
+  dbSet(NB_KEY, l); refreshStats();
+}
+$("#nbAdd").addEventListener("click", function(){
+  var v = $("#nbTopic").value.trim();
+  if(!v){ window.alert("Escreva o assunto que quer guardar."); return; }
+  salvarNoCaderno(v, "");
+  var l = dbGet(REV_KEY, []);
+  l.push({ t:v, ok:[], criado:hoje() });
+  dbSet(REV_KEY, l);
+  $("#nbTopic").value = "";
+  naFeito(); renderRev(); refreshStats();
+  window.alert("Assunto guardado no caderno e adicionado à revisão espaçada.");
+});
+$("#nbClearNotes").addEventListener("click", function(){
+  if(!window.confirm("Apagar só os assuntos guardados manualmente?")) return;
+  var l = dbGet(NB_KEY, []).filter(function(it){ return it.r; });
+  dbSet(NB_KEY, l); refreshStats();
+});
+
+/* ---------- Ajustes de uso (tema e texto) ---------- */
+
+var LIGHT_CSS = "body{background:#f6f6f7 !important;color:#141417 !important}"
+  + ".card,.method,.panel,.stat,.subject,.about-block,.cat,.pday,.blockbox,.answer,.drop,#about-site{background:#fff !important;border-color:#e2e2e6 !important}"
+  + "#about-site{background:#fff !important}"
+  + "textarea,input[type=text],.modal input{background:#fff !important;color:#141417 !important;border-color:#d8d8dd !important}"
+  + "p,.about-block p,.method ol,.method ul,.pday p,.hint,.sub{color:#3a3a42 !important}"
+  + ".mini{background:#f2f2f4 !important;color:#232327 !important;border-color:#dcdce1 !important}"
+  + ".flash{background:#fff !important}"
+  + ".chip{background:#fff !important}"
+  + "header{background:rgba(255,255,255,.9) !important}"
+  + ".tab.on{background:#f3f3f6 !important}"
+  + ".pro-hero{background:linear-gradient(150deg,#fff8e0,#fff) !important}"
+  + ".about-lead,#about-site h2{color:#141417 !important}";
+
+function aplicarAjustes(){
+  var tema = dbGet("nota10.tema", "escuro");
+  var st = document.getElementById("ajusteCss");
+  if(tema === "claro"){
+    if(!st){
+      st = document.createElement("style");
+      st.id = "ajusteCss";
+      document.head.appendChild(st);
+    }
+    st.textContent = LIGHT_CSS;
+  } else if(st){ st.textContent = ""; }
+  $("#swTheme").classList.toggle("on", tema === "claro");
+
+  var grande = dbGet("nota10.texto", false);
+  $("#swBig").classList.toggle("on", !!grande);
+  document.documentElement.style.fontSize = grande ? "18px" : "";
+}
+$("#swTheme").addEventListener("click", function(){
+  var atual = dbGet("nota10.tema", "escuro");
+  dbSet("nota10.tema", atual === "claro" ? "escuro" : "claro");
+  aplicarAjustes();
+});
+$("#swBig").addEventListener("click", function(){
+  dbSet("nota10.texto", !dbGet("nota10.texto", false));
+  aplicarAjustes();
+});
+
+/* ---------- 10. INÍCIO ---------- */
+
+(function init(){
+  var y = new Date().getFullYear();
+  $("#yr").textContent = y;
+  var t = yearTheme(y);
+  var tag = document.querySelector(".hero .tag");
+  if(tag) tag.textContent = t.tema + " " + y + " · " + t.foco;
+
+  renderTips();
+  refreshAuth();
+
+  var h = (location.hash || "").replace("#","");
+  if(VIEWS[h]) go(h); else go("home");
+  refreshFree();
+  if(bloqueado()){ renderBlock(); }
+})();
+
+})();
+</script>
+</body>
+</html>
